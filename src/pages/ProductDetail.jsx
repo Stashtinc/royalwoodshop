@@ -197,7 +197,7 @@ function Gallery({ product }) {
   )
 }
 
-export default function ProductDetail({ product: productProp = null, related: relatedProp = null }) {
+export default function ProductDetail({ product: productProp = null, related: relatedProp = null, showPrices = false }) {
   const { slug } = useParams()
   const navigate = useNavigate()
   const product = productProp ?? catalogueProducts.find((p) => p.slug === slug)
@@ -302,7 +302,7 @@ export default function ProductDetail({ product: productProp = null, related: re
                   <tr className="border-b border-gray-200">
                     <th className="py-2 pr-3 font-sans text-xs font-semibold uppercase text-gray-500">Specifications</th>
                     <th className="py-2 px-3 font-sans text-xs font-semibold uppercase text-gray-500">Part ID</th>
-                    <th className="py-2 px-3 font-sans text-xs font-semibold uppercase text-gray-500">Price</th>
+                    {showPrices && <th className="py-2 px-3 font-sans text-xs font-semibold uppercase text-gray-500">Price</th>}
                     <th className="py-2 px-3 font-sans text-xs font-semibold uppercase text-gray-500">Availability</th>
                     <th className="py-2 pl-3" aria-label="Get a quote" />
                   </tr>
@@ -314,6 +314,7 @@ export default function ProductDetail({ product: productProp = null, related: re
                       <tr key={row.name} className="border-b border-gray-100">
                         <td className="py-3 pr-3 font-sans text-sm text-tundora">{row.name}</td>
                         <td className="py-3 px-3 font-mono text-xs text-gray-600">{row.partIds.length ? row.partIds.join(', ') : '—'}</td>
+                        {showPrices && (
                         <td className="py-3 px-3 font-sans text-sm">
                           {row.salePrice ? (
                             <span className="flex flex-col gap-0.5">
@@ -326,6 +327,7 @@ export default function ProductDetail({ product: productProp = null, related: re
                             <span className="text-gray-400">—</span>
                           )}
                         </td>
+                        )}
                         <td className="py-3 px-3">
                           {row.salePrice && (
                             <span className="inline-flex items-center rounded-full bg-red-500 px-2 py-0.5 text-xs font-medium text-white mr-2">On Sale</span>

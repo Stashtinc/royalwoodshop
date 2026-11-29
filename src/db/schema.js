@@ -526,3 +526,12 @@ export const printCatalogueItems = pgTable('print_catalogue_items', {
   uniq: uniqueIndex('print_catalogue_items_unique').on(t.catalogueId, t.productId),
   orderIdx: index('print_catalogue_items_order_idx').on(t.catalogueId, t.sortOrder),
 }))
+
+/* ------------------------------------------------------------ site settings */
+
+/** Site-wide switches, one row per key. A missing key takes its default in code. */
+export const siteSettings = pgTable('site_settings', {
+  key: varchar('key', { length: 60 }).primaryKey(),
+  value: text('value').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
