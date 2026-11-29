@@ -14,6 +14,7 @@ import 'dotenv/config'
 import { writeFileSync } from 'node:fs'
 import { getDb } from '../src/lib/db.server.js'
 import { getAllProducts } from '../src/db/queries.js'
+import { hidePrices } from '../src/lib/web-prices.js'
 import { allPostsForSnapshot } from '../src/lib/posts.server.js'
 import { log } from '../src/lib/activity.server.js'
 import { categories as catsTable } from '../src/db/schema.js'
@@ -22,7 +23,8 @@ import { eq } from 'drizzle-orm'
 const db = await getDb()
 const rows = await getAllProducts(db)
 
-writeFileSync('src/data/products.json', JSON.stringify(rows, null, 0))
+// Prices stay out of the snapshot: it is bundled into the public site's JavaScript.
+writeFileSync('src/data/products.json', JSON.stringify(hidePrices(rows), null, 0))
 
 // Sync nav categories — top-level with inNav = true, in sort order
 const navCats = await db

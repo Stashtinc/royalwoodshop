@@ -35,6 +35,13 @@ const LogsIcon = () => (
   </svg>
 )
 
+const SettingsIcon = () => (
+  <svg viewBox="0 0 20 20" className={icon} aria-hidden="true" {...stroke}>
+    <circle cx="10" cy="10" r="2.5" />
+    <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" />
+  </svg>
+)
+
 const BlogIcon = () => (
   <svg viewBox="0 0 20 20" className={icon} aria-hidden="true" {...stroke}>
     <path d="M4 3.5h9a2 2 0 0 1 2 2v11l-3-1.6-3 1.6-3-1.6-2 1.1z" />
@@ -107,6 +114,7 @@ const NAV = [
   { to: '/admin/media', label: 'Media', Icon: MediaIcon },
   { to: '/admin/import', label: 'Import', Icon: ImportIcon },
   { to: '/admin/logs', label: 'Logs', Icon: LogsIcon },
+  { to: '/admin/settings', label: 'Settings', Icon: SettingsIcon },
 ]
 
 function SidebarContent({ user, unreadCount, onNavigate }) {
