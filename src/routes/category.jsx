@@ -3,6 +3,7 @@ import Catalogue from '../pages/Catalogue'
 import { catalogueProducts, catsOf } from '../data/catalogue'
 import { CATEGORY_SLUGS } from '../data/catalogue'
 import { pageMeta, truncate } from '../seo'
+import { hidePrices } from '../lib/web-prices'
 
 const NAMES = Object.fromEntries(Object.entries(CATEGORY_SLUGS).map(([n, s]) => [s, n]))
 
@@ -14,6 +15,13 @@ const BLURB = {
 }
 
 export async function loader({ params }) {
+  const { webPricesOn } = await import('../lib/site-settings.server.js')
+  const data = await categoryData(params)
+  if (await webPricesOn()) return data
+  return { ...data, products: hidePrices(data.products) }
+}
+
+async function categoryData(params) {
   // Static name as a fallback; replaced by the database name below
   let name = NAMES[params.category]
   let products = null

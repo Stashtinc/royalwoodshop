@@ -2,8 +2,16 @@ import { useLoaderData } from 'react-router'
 import Catalogue from '../pages/Catalogue'
 import { catalogueProducts } from '../data/catalogue'
 import { pageMeta } from '../seo'
+import { hidePrices } from '../lib/web-prices'
 
 export async function loader() {
+  const { webPricesOn } = await import('../lib/site-settings.server.js')
+  const data = await catalogueData()
+  if (await webPricesOn()) return data
+  return { ...data, products: hidePrices(data.products) }
+}
+
+async function catalogueData() {
   // 1. Live DB (Railway SSR and local dev with DATABASE_URL)
   try {
     const { getDb } = await import('../lib/db.server.js')

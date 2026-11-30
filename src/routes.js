@@ -46,6 +46,7 @@ export default [
     route('catalogue-products', 'routes/admin/catalogue-products.js'),
     route('catalogue-items', 'routes/admin/catalogue-items.js'),
     route('logs', 'routes/admin/logs.jsx'),
+    route('settings', 'routes/admin/settings.jsx'),
     route('posts', 'routes/admin/posts.jsx'),
     route('inbox', 'routes/admin/inbox.jsx'),
     route('inbox/file/:id', 'routes/admin/inbox-file.js'),

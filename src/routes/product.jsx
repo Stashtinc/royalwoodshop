@@ -1,6 +1,7 @@
 import { Link, redirect, useLoaderData, useRouteLoaderData } from 'react-router'
 import ProductDetail from '../pages/ProductDetail'
 import EyeIcon from '../components/EyeIcon'
+import { withoutPrices } from '../lib/web-prices'
 import { pageMeta, BASE, SITE, productSeoTitle, productSeoDescription } from '../seo'
 
 const AVAIL_SCHEMA = {
@@ -42,7 +43,11 @@ export async function loader({ params, request }) {
     countProductView(product.dbId, request)
   }
 
-  return { product: { ...product, partIds }, related }
+  // Prices are removed from what the public page receives unless the website switch is on.
+  const { webPricesOn } = await import('../lib/site-settings.server.js')
+  const showPrices = await webPricesOn()
+  const clean = (p) => (showPrices ? p : withoutPrices(p))
+  return { product: clean({ ...product, partIds }), related: related.map(clean), showPrices }
 }
 
 export const meta = ({ data }) => {
@@ -91,7 +96,7 @@ export const meta = ({ data }) => {
 }
 
 export default function Route() {
-  const { product, related } = useLoaderData()
+  const { product, related, showPrices } = useLoaderData()
   const { isAdmin } = useRouteLoaderData('root') ?? {}
   return (
     <>
@@ -114,7 +119,7 @@ export default function Route() {
           </Link>
         </div>
       )}
-      <ProductDetail product={product} related={related} />
+      <ProductDetail product={product} related={related} showPrices={showPrices} />
     </>
   )
 }

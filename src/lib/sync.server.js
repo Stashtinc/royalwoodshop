@@ -4,6 +4,7 @@ import { getDb } from './db.server.js'
 import { getAllProducts } from '../db/queries.js'
 import { categories as catsTable } from '../db/schema.js'
 import { eq } from 'drizzle-orm'
+import { hidePrices } from './web-prices.js'
 
 /**
  * Regenerates products.json and navCategories.json from the database.
@@ -14,7 +15,8 @@ export async function syncProductsJson() {
   const db = await getDb()
 
   const rows = await getAllProducts(db)
-  await writeFile(resolve('src/data/products.json'), JSON.stringify(rows, null, 0))
+  // Prices stay out of the snapshot: it is bundled into the public site's JavaScript.
+  await writeFile(resolve('src/data/products.json'), JSON.stringify(hidePrices(rows), null, 0))
 
   const navCats = await db
     .select({ name: catsTable.name, slug: catsTable.slug })
