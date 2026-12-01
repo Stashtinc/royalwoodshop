@@ -20,11 +20,14 @@ export function priceLines(item) {
   return []
 }
 
-/** Label and value pairs for the spec rows, leaving out empty ones. */
+/**
+ * Label and value pairs for the spec rows, leaving out empty ones. A null
+ * label shows the value alone, with no title.
+ */
 export function specRows(item) {
   return [
-    ['Size', item.sizeDisplay],
-    ['Specifications', item.species],
+    [null, item.sizeDisplay],
+    [null, item.species],
     ['Lead time', item.leadTime],
   ].filter(([, v]) => v)
 }
