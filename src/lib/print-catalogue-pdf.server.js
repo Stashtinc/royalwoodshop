@@ -107,8 +107,11 @@ function drawContent(doc, item, x, y, st, showPrices, draw, images, shownH) {
     const size = st.bodySize - 0.5
     specs.forEach(([label, value], i) => {
       const rowY = ty + th + (i ? 2 : 0)
-      const hL = text(doc, draw, label, tx, rowY, { fontName: bodyBold, size, color: st.labelColor, width: labelW })
-      const hV = text(doc, draw, value, valueX, rowY, { fontName: body, size, color: st.textColor, width: valueW })
+      // A row without a label takes the full width, from the left margin
+      const hL = label ? text(doc, draw, label, tx, rowY, { fontName: bodyBold, size, color: st.labelColor, width: labelW }) : 0
+      const hV = label
+        ? text(doc, draw, value, valueX, rowY, { fontName: body, size, color: st.textColor, width: valueW })
+        : text(doc, draw, value, tx, rowY, { fontName: body, size, color: st.textColor, width: textW })
       th += (i ? 2 : 0) + Math.max(hL, hV)
     })
   }
