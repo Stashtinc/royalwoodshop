@@ -52,10 +52,10 @@ function ProductRow({ item, showPrices, rowRef, textRef, textH = 0, style, ruled
         )}
         {specs.length > 0 && (
           <dl style={{ ...fontFor(style, style.bodyFont), display: 'grid', gridTemplateColumns: '84px 1fr', rowGap: 2, columnGap: 8, fontSize: style.bodySize - 0.5, marginTop: 6 }}>
-            {specs.map(([label, value]) => (
-              <div key={label} style={{ display: 'contents' }}>
-                <dt style={{ fontWeight: 700, color: style.labelColor }}>{label}</dt>
-                <dd style={{ margin: 0, color: style.textColor }}>{value}</dd>
+            {specs.map(([label, value], i) => (
+              <div key={i} style={{ display: 'contents' }}>
+                {label && <dt style={{ fontWeight: 700, color: style.labelColor }}>{label}</dt>}
+                <dd style={{ margin: 0, color: style.textColor, gridColumn: label ? undefined : '1 / -1' }}>{value}</dd>
               </div>
             ))}
           </dl>
