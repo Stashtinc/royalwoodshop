@@ -10,12 +10,12 @@ const SWITCHES = {
   [SHOW_WEB_PRICES]: {
     intent: 'web-prices',
     label: 'Show prices on website',
-    text: 'When off, no price appears on the public site: not on catalogue cards, product pages or in the page source. Prices still print in print catalogues, and stay in the admin.',
+    text: 'When off, no prices show on the public site. Print catalogues and the admin are not affected.',
   },
   [SHOW_SALE_PRICES]: {
     intent: 'sale-prices',
     label: 'Show sale prices on website',
-    text: 'When off, sale prices and the On Sale badge are hidden. Regular prices are not affected. Needs "Show prices on website" to be on.',
+    text: 'When off, sale prices are hidden. Regular prices still show.',
   },
 }
 
