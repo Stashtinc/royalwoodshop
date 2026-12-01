@@ -2,7 +2,9 @@ import { eq } from 'drizzle-orm'
 import { getDb } from './db.server.js'
 import { siteSettings } from '../db/schema.js'
 
-export const SHOW_WEB_PRICES = 'show_web_prices'
+import { SHOW_WEB_PRICES, SHOW_SALE_PRICES } from './site-setting-keys.js'
+
+export { SHOW_WEB_PRICES, SHOW_SALE_PRICES }
 
 /** The stored value for a key, or the fallback when it is missing or the database cannot be read. */
 export async function getSetting(key, fallback) {
@@ -29,4 +31,14 @@ export async function setSetting(key, value) {
  */
 export async function webPricesOn() {
   return (await getSetting(SHOW_WEB_PRICES, 'false')) === 'true'
+}
+
+/**
+ * What the public website may show. Regular prices follow the prices switch.
+ * Sale prices need the prices switch on and their own switch on.
+ */
+export async function webPriceVisibility() {
+  const regular = await webPricesOn()
+  const sale = regular && (await getSetting(SHOW_SALE_PRICES, 'false')) === 'true'
+  return { regular, sale }
 }

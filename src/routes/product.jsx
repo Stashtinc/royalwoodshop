@@ -43,11 +43,11 @@ export async function loader({ params, request }) {
     countProductView(product.dbId, request)
   }
 
-  // Prices are removed from what the public page receives unless the website switch is on.
-  const { webPricesOn } = await import('../lib/site-settings.server.js')
-  const showPrices = await webPricesOn()
-  const clean = (p) => (showPrices ? p : withoutPrices(p))
-  return { product: clean({ ...product, partIds }), related: related.map(clean), showPrices }
+  // Prices are removed from what the public page receives unless the website switches allow them.
+  const { webPriceVisibility } = await import('../lib/site-settings.server.js')
+  const shown = await webPriceVisibility()
+  const clean = (p) => (shown.regular && shown.sale ? p : withoutPrices(p, shown))
+  return { product: clean({ ...product, partIds }), related: related.map(clean), showPrices: shown.regular }
 }
 
 export const meta = ({ data }) => {
