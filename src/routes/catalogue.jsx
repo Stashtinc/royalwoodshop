@@ -5,10 +5,11 @@ import { pageMeta } from '../seo'
 import { hidePrices } from '../lib/web-prices'
 
 export async function loader() {
-  const { webPricesOn } = await import('../lib/site-settings.server.js')
+  const { webPriceVisibility } = await import('../lib/site-settings.server.js')
+  const shown = await webPriceVisibility()
   const data = await catalogueData()
-  if (await webPricesOn()) return data
-  return { ...data, products: hidePrices(data.products) }
+  if (shown.regular && shown.sale) return data
+  return { ...data, products: hidePrices(data.products, shown) }
 }
 
 async function catalogueData() {
