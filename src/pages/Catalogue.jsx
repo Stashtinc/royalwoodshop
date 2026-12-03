@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useLocation, useRouteLoaderData, useSearchParams } from 'react-router'
+import { Link, useLocation, useNavigate, useRouteLoaderData, useSearchParams } from 'react-router'
 import EyeIcon from '../components/EyeIcon'
+import SearchResultsList from '../components/SearchResultsList'
 import { searchScore } from '../lib/product-search-match'
 import { srcSet, thumbSrc, imageFit, showImageFallback, imageFallbackRef } from '../lib/images'
 import {
@@ -427,6 +428,8 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
   const [view, setView] = useState('grid')
   // Most popular first by default; "Product code" is the old alphanumeric order.
   const [sortOrder, setSortOrder] = useState(() => (searchParams.get('sort') === 'code' ? 'code' : 'popular'))
+  const [suggestOpen, setSuggestOpen] = useState(false)
+  const navigate = useNavigate()
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
   const resultsRef = useRef(null)
   const sidebarRef = useRef(null)
@@ -631,6 +634,22 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
   }, [allProducts])
   const showHeights = heightOptions.length > 0 && [...selectedSubs].some((k) => heightSubs.has(k))
 
+  // The closest matches while typing, shown under the search box.
+  const suggestions = useMemo(() => {
+    const term = search.trim()
+    if (!term) return []
+    return allProducts
+      .map((product) => ({ product, score: searchScore(product, term) }))
+      .filter((x) => x.score >= 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map(({ product }) => ({
+        label: product.name,
+        group: 'Product',
+        path: `/products/${product.categorySlug}/${product.slug}`,
+      }))
+  }, [allProducts, search])
+
   const sorted = useMemo(() => {
     const catIndex = Object.fromEntries(catalogueCategoryOrder.map((c, i) => [c.name, i]))
     const searchTerm = search.trim()
@@ -709,10 +728,37 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
                 <input
                   type="text"
                   value={search}
-                  onChange={(e) => withPageReset(setSearch)(e.target.value)}
+                  onChange={(e) => {
+                    withPageReset(setSearch)(e.target.value)
+                    setSuggestOpen(true)
+                  }}
+                  onFocus={() => setSuggestOpen(true)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.parentElement.contains(e.relatedTarget)) setSuggestOpen(false)
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') setSuggestOpen(false)
+                    if (e.key === 'Enter' && suggestions[0]) {
+                      e.preventDefault()
+                      setSuggestOpen(false)
+                      navigate(suggestions[0].path)
+                    }
+                  }}
                   placeholder="Search..."
                   className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-8 font-sans text-sm text-gray-900 outline-none focus:border-royal-blue"
                 />
+                {suggestOpen && search.trim() && (
+                  <div className="absolute top-full right-0 left-0 z-30 mt-1 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
+                    <SearchResultsList
+                      query={search.trim()}
+                      results={suggestions}
+                      onPick={(result) => {
+                        setSuggestOpen(false)
+                        navigate(result.path)
+                      }}
+                    />
+                  </div>
+                )}
                 {search && (
                   <button
                     type="button"
