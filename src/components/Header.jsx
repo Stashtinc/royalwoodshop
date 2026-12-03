@@ -70,7 +70,10 @@ export default function Header({ navCategories = navCatsJson }) {
   // so this header must stay out of flow (fixed, not sticky) and only fade in once that banner's
   // nav row has scrolled out of view — otherwise it'd duplicate/push the banner down.
   const mobileMenuItems = {
-    products: navCategories.map((c) => ({ label: c.name, path: `/products/${c.slug}` })),
+    products: [
+      { label: 'All products', path: '/products' },
+      ...navCategories.map((c) => ({ label: c.name, path: `/products/${c.slug}` })),
+    ],
     services: servicesMenu,
     about: aboutMenu,
     resources: resourcesMenu,
@@ -275,7 +278,7 @@ export default function Header({ navCategories = navCatsJson }) {
           {navLinks.map((link) => (
             <div key={link.label} className="flex flex-col">
               <div className="flex items-center justify-between">
-                {link.to ? (
+                {link.to && !link.menu ? (
                   <Link
                     to={link.to}
                     onClick={() => setMenuOpen(false)}
