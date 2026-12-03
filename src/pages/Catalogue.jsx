@@ -422,7 +422,6 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
     subsFromUrl({ initialCategory, categoryParam: null, tree: catalogueCategoryOrder, nameOfSlug }),
   )
   const [expandedCats, setExpandedCats] = useState(new Set())
-  const [advancedOpen, setAdvancedOpen] = useState(false)
   const [filterOpen, setFilterOpen] = useState(false)
   const [page, setPage] = useState(1)
   const [view, setView] = useState('grid')
@@ -772,21 +771,7 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
                   </button>
                 )}
               </div>
-              <button
-                type="button"
-                onClick={() => setAdvancedOpen((o) => !o)}
-                className="flex w-fit items-center gap-1 font-sans text-sm text-royal-blue hover:underline"
-              >
-                <svg
-                  width="12" height="12" viewBox="0 0 12 12" fill="none"
-                  className={`transition-transform duration-200 ${advancedOpen ? 'rotate-90' : ''}`}
-                >
-                  <path d="M4 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Advanced search
-              </button>
-              {advancedOpen && (
-                <div className="flex flex-col gap-4 pt-1">
+              <div className="flex flex-col gap-4 pt-1">
                   <div className="flex flex-col gap-2">
                     <p className="font-serif text-base font-bold text-tundora">Product Code</p>
                     <div className="relative">
@@ -840,7 +825,6 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
                     </div>
                   )}
                 </div>
-              )}
             </div>
 
             <div className="flex flex-col gap-4">
