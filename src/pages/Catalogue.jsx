@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useRouteLoaderData, useSearchParams } from 'react-router'
 import EyeIcon from '../components/EyeIcon'
 import { searchScore } from '../lib/product-search-match'
+
+// The Advanced search link and its fields are hidden. Set to true to show them again.
+const SHOW_ADVANCED_SEARCH = false
 import { srcSet, thumbSrc, imageFit, showImageFallback, imageFallbackRef } from '../lib/images'
 import {
   productPath, catalogueProducts as snapshotProducts,
@@ -726,6 +729,7 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
                   </button>
                 )}
               </div>
+              {SHOW_ADVANCED_SEARCH && (
               <button
                 type="button"
                 onClick={() => setAdvancedOpen((o) => !o)}
@@ -739,7 +743,8 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
                 </svg>
                 Advanced search
               </button>
-              {advancedOpen && (
+              )}
+              {SHOW_ADVANCED_SEARCH && advancedOpen && (
                 <div className="flex flex-col gap-4 pt-1">
                   <div className="flex flex-col gap-2">
                     <p className="font-serif text-base font-bold text-tundora">Product Code</p>
