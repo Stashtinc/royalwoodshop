@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useRouteLoaderData, useSearchParams } from 'react-router'
 import EyeIcon from '../components/EyeIcon'
+import { searchScore } from '../lib/product-search-match'
 import { srcSet, thumbSrc, imageFit, showImageFallback, imageFallbackRef } from '../lib/images'
 import {
   productPath, catalogueProducts as snapshotProducts,
@@ -587,17 +588,11 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
     selectedSubs.size < totalSubCount
 
   const filtered = useMemo(() => {
-    const searchTerm = search.trim().toLowerCase()
+    const searchTerm = search.trim()
     const codeTerm = productCode.trim().toLowerCase()
 
     return allProducts.filter((product) => {
-      if (
-        searchTerm &&
-        !product.name.toLowerCase().includes(searchTerm) &&
-        !product.productCode.toLowerCase().includes(searchTerm)
-      ) {
-        return false
-      }
+      if (searchTerm && searchScore(product, searchTerm) < 0) return false
       if (codeTerm && !product.productCode.toLowerCase().includes(codeTerm)) return false
       if (sizeCategory !== 'All' && product.sizeCategory !== sizeCategory) return false
       if (heightFilter !== 'All' && !(product.heights ?? []).includes(heightFilter)) return false
@@ -638,10 +633,13 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
 
   const sorted = useMemo(() => {
     const catIndex = Object.fromEntries(catalogueCategoryOrder.map((c, i) => [c.name, i]))
+    const searchTerm = search.trim()
     return [...filtered].sort((a, b) =>
       ((catIndex[a.category] ?? 99) - (catIndex[b.category] ?? 99))
+      // While searching, the closest matches come first within each category.
+      || (searchTerm ? searchScore(b, searchTerm) - searchScore(a, searchTerm) : 0)
       || (sortOrder === 'popular' ? (b.views ?? 0) - (a.views ?? 0) : 0))
-  }, [filtered, catalogueCategoryOrder, sortOrder])
+  }, [filtered, catalogueCategoryOrder, sortOrder, search])
 
   const visibleCount = page * pageSize
   const hasMore = visibleCount < sorted.length
