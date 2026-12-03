@@ -667,8 +667,22 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
   const hasMore = visibleCount < sorted.length
   const pageItems = sorted.slice(0, visibleCount)
 
+  // Phone: the category being viewed, so its sub-categories can be tapped as pills.
+  const phoneCat = useMemo(() => {
+    const cats = new Set([...selectedSubs].map((k) => k.split('::')[0]))
+    return cats.size === 1 ? catalogueCategoryOrder.find((c) => c.name === [...cats][0]) ?? null : null
+  }, [selectedSubs, catalogueCategoryOrder])
+
+  // Each product sits under the category the customer is browsing: its own
+  // category if that is selected, otherwise the selected category it belongs to.
+  const groupFor = (product) => {
+    const keys = subKeysOf(product).filter((key) => selectedSubs.has(key))
+    if (keys.length === 0) return product.category
+    const own = keys.find((key) => key.split('::')[0] === product.category)
+    return (own ?? keys[0]).split('::')[0]
+  }
   const grouped = catalogueCategoryOrder
-    .map((cat) => ({ name: cat.name, items: pageItems.filter((p) => p.category === cat.name) }))
+    .map((cat) => ({ name: cat.name, items: pageItems.filter((p) => groupFor(p) === cat.name) }))
     .filter((group) => group.items.length > 0)
 
   useEffect(() => {
@@ -975,7 +989,27 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
                 </div>
               </div>
               <div className="flex shrink-0 items-center gap-2">
-                <div className="w-44">
+                {phoneCat && (
+                  <div className="w-44 lg:hidden">
+                    <CustomSelect
+                      value={
+                        selectedSubs.size === phoneCat.subcategories.length
+                          ? '__all'
+                          : selectedSubs.size === 1 ? [...selectedSubs][0].split('::')[1] : '__all'
+                      }
+                      onChange={(value) => {
+                        const subs = value === '__all' ? phoneCat.subcategories : [value]
+                        setSelectedSubs(rememberSubs(new Set(subs.map((sub) => `${phoneCat.name}::${sub}`))))
+                        setPage(1)
+                      }}
+                      options={[
+                        { value: '__all', label: 'All sub-categories' },
+                        ...phoneCat.subcategories.map((sub) => ({ value: sub, label: sub })),
+                      ]}
+                    />
+                  </div>
+                )}
+                <div className="hidden w-44 lg:block">
                   <CustomSelect
                     value={sortOrder}
                     onChange={withPageReset(setSortOrder)}
