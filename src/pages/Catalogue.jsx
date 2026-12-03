@@ -545,7 +545,9 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
     if (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches) {
       return toggleCategory(category, subs)
     }
+    // Phone: one tap opens the list and selects every sub-category in it.
     toggleExpanded(category)
+    setSelectedSubs(rememberSubs(new Set(subs.map((sub) => `${category}::${sub}`))))
   }
 
   // Phone and tablet: tapping a sub-category loads just that sub-category and closes the panel.
