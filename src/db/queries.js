@@ -143,6 +143,15 @@ export async function getAllProducts(db) {
     const now = from.get(p.productId)
     if (!now || Number(p.price) < Number(now.price)) from.set(p.productId, p)
   }
+  // Part IDs per product, for the catalogue search box.
+  const partRows = await db.select({ productId: productPartIds.productId, partId: productPartIds.partId })
+    .from(productPartIds)
+  const partNumbersBy = new Map()
+  for (const row of partRows) {
+    if (!row.partId) continue
+    if (!partNumbersBy.has(row.productId)) partNumbersBy.set(row.productId, [])
+    partNumbersBy.get(row.productId).push(row.partId)
+  }
   // Height is the Height attribute's tick (its value is the number of inches).
   // The products.height_in column is only a fallback for a product without a tick.
   // A product can be ticked with more than one height (a kit fits 80" and 84"),
@@ -217,6 +226,7 @@ export async function getAllProducts(db) {
     const f = from.get(r.id)
     out.priceFrom = f ? Number(f.price) : null
     out.salePriceFrom = f?.salePrice && Number.isFinite(Number(f.salePrice)) ? Number(f.salePrice) : null
+    out.partNumbers = partNumbersBy.get(r.id) ?? []
     return out
   })
 }
