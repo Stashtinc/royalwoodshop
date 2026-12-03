@@ -981,6 +981,26 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
                 </div>
               </div>
               <div className="flex shrink-0 items-center gap-2">
+                {phoneCat && (
+                  <div className="w-44 lg:hidden">
+                    <CustomSelect
+                      value={
+                        selectedSubs.size === phoneCat.subcategories.length
+                          ? '__all'
+                          : selectedSubs.size === 1 ? [...selectedSubs][0].split('::')[1] : '__all'
+                      }
+                      onChange={(value) => {
+                        const subs = value === '__all' ? phoneCat.subcategories : [value]
+                        setSelectedSubs(rememberSubs(new Set(subs.map((sub) => `${phoneCat.name}::${sub}`))))
+                        setPage(1)
+                      }}
+                      options={[
+                        { value: '__all', label: 'All sub-categories' },
+                        ...phoneCat.subcategories.map((sub) => ({ value: sub, label: sub })),
+                      ]}
+                    />
+                  </div>
+                )}
                 <div className="hidden w-44 lg:block">
                   <CustomSelect
                     value={sortOrder}
@@ -1028,35 +1048,6 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
               </div>
             </div>
 
-            {phoneCat && phoneCat.subcategories.length > 0 && (
-              <div className="-mt-4 flex gap-1.5 overflow-x-auto border-b border-gray-200 pb-4 lg:hidden">
-                {[
-                  { key: '__all', label: 'All', subs: phoneCat.subcategories },
-                  ...phoneCat.subcategories.map((sub) => ({ key: sub, label: sub, subs: [sub] })),
-                ].map(({ key, label, subs }) => {
-                  const keys = subs.map((sub) => `${phoneCat.name}::${sub}`)
-                  const active = key === '__all'
-                    ? phoneCat.subcategories.every((sub) => selectedSubs.has(`${phoneCat.name}::${sub}`))
-                      && selectedSubs.size === phoneCat.subcategories.length
-                    : selectedSubs.size === 1 && selectedSubs.has(keys[0])
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => {
-                        setSelectedSubs(rememberSubs(new Set(keys)))
-                        setPage(1)
-                      }}
-                      className={`shrink-0 rounded-full px-3 py-1.5 font-sans text-xs transition-colors ${
-                        active ? 'bg-royal-blue text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  )
-                })}
-              </div>
-            )}
             {showHeights && (
               <div className="-mt-4 flex flex-wrap items-center gap-1.5 border-b border-gray-200 pb-4">
                 <span className="mr-1 inline-flex h-7 items-center font-sans text-xs font-medium text-gray-500">Height</span>
