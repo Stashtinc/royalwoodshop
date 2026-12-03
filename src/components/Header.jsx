@@ -277,47 +277,44 @@ export default function Header({ navCategories = navCatsJson }) {
         <nav className="flex flex-col gap-1 border-t border-gray-100 px-6 py-4 xl:hidden">
           {navLinks.map((link) => (
             <div key={link.label} className="flex flex-col">
-              <div className="flex items-center justify-between">
-                {link.to && !link.menu ? (
-                  <Link
-                    to={link.to}
-                    onClick={() => setMenuOpen(false)}
-                    className="flex-1 py-2 font-body text-sm font-bold tracking-widest text-gray-500 uppercase hover:text-royal-blue"
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <span className="flex-1 py-2 font-body text-sm font-bold tracking-widest text-gray-500 uppercase">
+              {link.menu ? (
+                <button
+                  type="button"
+                  aria-expanded={openMobileMenu === link.menu}
+                  aria-label={`Toggle ${link.label} submenu`}
+                  onClick={() =>
+                    setOpenMobileMenu((current) => (current === link.menu ? null : link.menu))
+                  }
+                  className="flex w-full items-center justify-between py-2 text-left"
+                >
+                  <span className="font-body text-sm font-bold tracking-widest text-gray-500 uppercase">
                     {link.label}
                   </span>
-                )}
-                {link.menu && (
-                  <button
-                    type="button"
-                    aria-label={`Toggle ${link.label} submenu`}
-                    onClick={() =>
-                      setOpenMobileMenu((current) => (current === link.menu ? null : link.menu))
-                    }
-                    className="p-2 text-gray-400"
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    className={`text-gray-400 transition-transform duration-200 ${openMobileMenu === link.menu ? 'rotate-180' : ''}`}
                   >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      className={`transition-transform duration-200 ${openMobileMenu === link.menu ? 'rotate-180' : ''}`}
-                    >
-                      <path
-                        d="M1 4l6 6 6-6"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-                )}
-              </div>
+                    <path
+                      d="M1 4l6 6 6-6"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              ) : (
+                <Link
+                  to={link.to}
+                  onClick={() => setMenuOpen(false)}
+                  className="py-2 font-body text-sm font-bold tracking-widest text-gray-500 uppercase hover:text-royal-blue"
+                >
+                  {link.label}
+                </Link>
+              )}
               {link.menu && openMobileMenu === link.menu && (
                 <div className="flex flex-col gap-1 border-l border-gray-100 py-2 pl-4">
                   {mobileMenuItems[link.menu].map((item) => {
