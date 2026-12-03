@@ -673,8 +673,16 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
     return cats.size === 1 ? catalogueCategoryOrder.find((c) => c.name === [...cats][0]) ?? null : null
   }, [selectedSubs, catalogueCategoryOrder])
 
+  // Each product sits under the category the customer is browsing: its own
+  // category if that is selected, otherwise the selected category it belongs to.
+  const groupFor = (product) => {
+    const keys = subKeysOf(product).filter((key) => selectedSubs.has(key))
+    if (keys.length === 0) return product.category
+    const own = keys.find((key) => key.split('::')[0] === product.category)
+    return (own ?? keys[0]).split('::')[0]
+  }
   const grouped = catalogueCategoryOrder
-    .map((cat) => ({ name: cat.name, items: pageItems.filter((p) => p.category === cat.name) }))
+    .map((cat) => ({ name: cat.name, items: pageItems.filter((p) => groupFor(p) === cat.name) }))
     .filter((group) => group.items.length > 0)
 
   useEffect(() => {
