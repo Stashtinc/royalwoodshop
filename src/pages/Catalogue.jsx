@@ -667,6 +667,12 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
   const hasMore = visibleCount < sorted.length
   const pageItems = sorted.slice(0, visibleCount)
 
+  // Phone: the category being viewed, so its sub-categories can be tapped as pills.
+  const phoneCat = useMemo(() => {
+    const cats = new Set([...selectedSubs].map((k) => k.split('::')[0]))
+    return cats.size === 1 ? catalogueCategoryOrder.find((c) => c.name === [...cats][0]) ?? null : null
+  }, [selectedSubs, catalogueCategoryOrder])
+
   const grouped = catalogueCategoryOrder
     .map((cat) => ({ name: cat.name, items: pageItems.filter((p) => p.category === cat.name) }))
     .filter((group) => group.items.length > 0)
@@ -975,7 +981,7 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
                 </div>
               </div>
               <div className="flex shrink-0 items-center gap-2">
-                <div className="w-44">
+                <div className="hidden w-44 lg:block">
                   <CustomSelect
                     value={sortOrder}
                     onChange={withPageReset(setSortOrder)}
@@ -1022,6 +1028,35 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
               </div>
             </div>
 
+            {phoneCat && phoneCat.subcategories.length > 0 && (
+              <div className="-mt-4 flex gap-1.5 overflow-x-auto border-b border-gray-200 pb-4 lg:hidden">
+                {[
+                  { key: '__all', label: 'All', subs: phoneCat.subcategories },
+                  ...phoneCat.subcategories.map((sub) => ({ key: sub, label: sub, subs: [sub] })),
+                ].map(({ key, label, subs }) => {
+                  const keys = subs.map((sub) => `${phoneCat.name}::${sub}`)
+                  const active = key === '__all'
+                    ? phoneCat.subcategories.every((sub) => selectedSubs.has(`${phoneCat.name}::${sub}`))
+                      && selectedSubs.size === phoneCat.subcategories.length
+                    : selectedSubs.size === 1 && selectedSubs.has(keys[0])
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => {
+                        setSelectedSubs(rememberSubs(new Set(keys)))
+                        setPage(1)
+                      }}
+                      className={`shrink-0 rounded-full px-3 py-1.5 font-sans text-xs transition-colors ${
+                        active ? 'bg-royal-blue text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
             {showHeights && (
               <div className="-mt-4 flex flex-wrap items-center gap-1.5 border-b border-gray-200 pb-4">
                 <span className="mr-1 inline-flex h-7 items-center font-sans text-xs font-medium text-gray-500">Height</span>
