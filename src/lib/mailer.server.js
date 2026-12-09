@@ -36,7 +36,7 @@ export async function sendMail(mail, tag = 'mail') {
   return { ok: false, error: 'Email not configured' }
 }
 
-async function viaResend({ to, replyTo, subject, text, attachments = [] }, key, tag) {
+async function viaResend({ to, replyTo, subject, text, html, attachments = [] }, key, tag) {
   try {
     const res = await fetch(RESEND_URL, {
       method: 'POST',
@@ -48,6 +48,7 @@ async function viaResend({ to, replyTo, subject, text, attachments = [] }, key, 
         ...(replyTo ? { reply_to: replyTo } : {}),
         subject,
         text,
+        ...(html ? { html } : {}),
         ...(attachments.length
           ? {
               attachments: attachments.map((a) => ({
@@ -74,7 +75,7 @@ async function viaResend({ to, replyTo, subject, text, attachments = [] }, key, 
   }
 }
 
-async function viaSmtp({ to, replyTo, subject, text, attachments = [] }, tag) {
+async function viaSmtp({ to, replyTo, subject, text, html, attachments = [] }, tag) {
   try {
     const nodemailer = (await import('nodemailer')).default
     const port = Number(process.env.SMTP_PORT || 587)
@@ -90,6 +91,7 @@ async function viaSmtp({ to, replyTo, subject, text, attachments = [] }, tag) {
       replyTo,
       subject,
       text,
+      ...(html ? { html } : {}),
       attachments: attachments.map((a) => ({ filename: a.filename, content: a.content, contentType: a.contentType })),
     })
     return { ok: true }
