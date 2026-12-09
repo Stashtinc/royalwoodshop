@@ -241,6 +241,7 @@ function sendEmail(values, lines, files) {
       '',
       '— Sent from the Get a Quote form on royalwoodshop.com',
     ].join('\n'),
+    html: quoteHtml(values, lines, files),
     attachments: files.map((f) => ({ filename: f.filename, content: f.data, contentType: f.contentType })),
   }, 'quote')
 }
@@ -252,4 +253,82 @@ export async function readFiles(files) {
     contentType: f.type || 'application/octet-stream',
     data: Buffer.from(await f.arrayBuffer()),
   })))
+}
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+
+const BLUE = '#0065ab'
+const INK = '#24140d'
+const MUTED = '#6b6b6b'
+
+/** Label/value row for the customer block. */
+const row = (label, value) => `<tr>
+  <td style="padding:6px 16px 6px 0;color:${MUTED};font-size:14px;width:110px;vertical-align:top;">${label}</td>
+  <td style="padding:6px 0;color:${INK};font-size:15px;font-weight:bold;">${value}</td>
+</tr>`
+
+const th = (label) => `<th align="left" style="padding:6px 8px;color:${MUTED};font-size:12px;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid #e5e5e5;">${label}</th>`
+
+/** The team's copy of a quote request, as a formatted email. */
+export function quoteHtml(values, lines, files) {
+  const itemRows = lines.length
+    ? lines.map((l) => `<tr>
+      <td style="padding:10px 8px;border-bottom:1px solid #e5e5e5;font-size:15px;font-weight:bold;color:${INK};vertical-align:top;">${esc(l.quantity)}</td>
+      <td style="padding:10px 8px;border-bottom:1px solid #e5e5e5;font-size:15px;color:${INK};vertical-align:top;">
+        <strong>${esc(l.productName)}</strong>${l.species ? `<br><span style="color:${MUTED};font-size:13px;">${esc(l.species)}</span>` : ''}${l.note ? `<br><span style="color:${MUTED};font-size:13px;font-style:italic;">${esc(l.note)}</span>` : ''}
+      </td>
+      <td style="padding:10px 8px;border-bottom:1px solid #e5e5e5;font-size:13px;color:${MUTED};vertical-align:top;font-family:Menlo,Consolas,monospace;">${esc(l.productCode || '')}</td>
+      <td style="padding:10px 8px;border-bottom:1px solid #e5e5e5;font-size:13px;color:${MUTED};vertical-align:top;">${esc(l.uom || '')}</td>
+    </tr>`).join('')
+    : `<tr><td colspan="4" style="padding:10px 8px;color:${MUTED};font-size:14px;font-style:italic;">No products selected</td></tr>`
+
+  const section = (title, body) => `<tr><td style="padding:24px 32px 8px;">
+    <h2 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:18px;color:${BLUE};border-bottom:2px solid ${BLUE};padding-bottom:6px;">${title}</h2>
+    ${body}
+  </td></tr>`
+
+  const fileList = files.length
+    ? `<ul style="margin:0;padding-left:18px;color:${INK};font-size:15px;">${files.map((f) => `<li>${esc(f.filename)}</li>`).join('')}</ul>`
+    : `<p style="margin:0;color:${MUTED};font-size:14px;">No files attached</p>`
+
+  const phoneDigits = values.phone.replace(/[^\d+]/g, '')
+
+  return `<!doctype html>
+<html><body style="margin:0;padding:0;background:#f4f4f4;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:24px 0;">
+<tr><td align="center">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#ffffff;border-radius:8px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;">
+  <tr><td style="background:${BLUE};padding:24px 32px;">
+    <p style="margin:0;color:#dbeafe;font-size:12px;letter-spacing:2px;text-transform:uppercase;">The Royal Wood Shop</p>
+    <h1 style="margin:6px 0 0;color:#ffffff;font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:bold;">New quote request</h1>
+    <p style="margin:6px 0 0;color:#ffffff;font-size:15px;">from <strong>${esc(values.name)}</strong>${values.company ? ` · ${esc(values.company)}` : ''}</p>
+  </td></tr>
+
+  ${section('Contact', `<table role="presentation" cellpadding="0" cellspacing="0">
+    ${row('Name', esc(values.name))}
+    ${values.company ? row('Company', esc(values.company)) : ''}
+    ${row('Email', `<a href="mailto:${esc(values.email)}" style="color:${BLUE};text-decoration:none;">${esc(values.email)}</a>`)}
+    ${row('Phone', `<a href="tel:${esc(phoneDigits)}" style="color:${BLUE};text-decoration:none;">${esc(values.phone)}</a>`)}
+  </table>`)}
+
+  ${section(`Products <span style="color:${MUTED};font-size:14px;font-weight:normal;">(${lines.length})</span>`, `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>${th('Qty')}${th('Product')}${th('Code')}${th('Unit')}</tr>
+    ${itemRows}
+  </table>`)}
+
+  ${section('Project notes', `<p style="margin:0;color:${INK};font-size:15px;line-height:1.5;white-space:pre-wrap;">${values.notes ? esc(values.notes) : `<span style="color:${MUTED};">None</span>`}</p>`)}
+
+  ${section('Attachments', fileList)}
+
+  <tr><td style="padding:24px 32px 32px;" align="center">
+    <a href="mailto:${esc(values.email)}?subject=${encodeURIComponent('Your quote request from The Royal Wood Shop')}" style="display:inline-block;background:${BLUE};color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 24px;border-radius:6px;">Reply to ${esc(values.name)}</a>
+  </td></tr>
+
+  <tr><td style="background:#fafafa;padding:16px 32px;border-top:1px solid #e5e5e5;">
+    <p style="margin:0;color:${MUTED};font-size:12px;">Sent from the Get a Quote form on royalwoodshop.com</p>
+  </td></tr>
+</table>
+</td></tr>
+</table>
+</body></html>`
 }
