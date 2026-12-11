@@ -26,6 +26,10 @@ auto-deploy turned off (or be deleted) so there are never two live copies.
 | `CONTACT_TO` | `sales@royalwoodshop.com` | Every form (Contact, Consultation, Material Estimate, Get a Quote) goes to sales@royalwoodshop.com anyway |
 | `VITE_STASHT_SIGNUP_KEY` | Optional. Only if Stasht regenerates the list's signup key (`ls_…`) | The key built into the code is used |
 
+**Never on production:** `VITE_STASHT_ASK_US`. It turns on the Stasht "Ask us…"
+button under product cards, a demo that belongs on the staging environment only
+(`VITE_STASHT_ASK_US=on` there).
+
 ## For the admin dashboard panels
 
 | Variable | Production value |

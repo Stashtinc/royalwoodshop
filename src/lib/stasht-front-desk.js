@@ -1,0 +1,94 @@
+// Stasht Front Desk (the Contact Us widget, loaded in root.jsx) and its "Ask us…"
+// button on product cards.
+//
+// The button is a STAGING-ONLY demo for now: it renders only when the site was
+// built with VITE_STASHT_ASK_US=on (set on the Railway staging environment, never
+// on production), and only for products Stasht's catalogue knows. Stasht answers
+// the lookup only for origins it has listed for this widget, so even a build with
+// the flag on shows nothing anywhere else.
+import { useEffect, useState } from 'react'
+import { productPath } from '../data/catalogue'
+
+// The same widget root.jsx loads (keep the two in step).
+export const STASHT_WIDGET_ID = 'w_rjsqmjyrar'
+
+export const STASHT_ASK_US_ON = import.meta.env.VITE_STASHT_ASK_US === 'on'
+
+const STASHT_API = (import.meta.env.VITE_STASHT_API_URL || 'https://restapi.stasht.com/api/react').replace(/\/+$/, '')
+
+const BATCH = 50
+const DEFAULT_LABEL = 'Ask us…'
+
+// For the whole visit: product path -> Stasht product id (null = not in Stasht's
+// catalogue, or still being looked up), so paging and filtering never ask twice.
+const ids = new Map()
+let label = DEFAULT_LABEL
+let off = false // Stasht said no (not listed / not ready): stop asking this visit
+const listeners = new Set()
+
+function codeOf(product) {
+  return typeof product.productCode === 'string' ? product.productCode.trim() : ''
+}
+
+async function lookUp(products) {
+  const query = new URLSearchParams()
+  for (const product of products) {
+    query.append('paths[]', productPath(product))
+    if (codeOf(product)) query.append('skus[]', codeOf(product))
+  }
+  try {
+    const res = await fetch(`${STASHT_API}/widgets/${encodeURIComponent(STASHT_WIDGET_ID)}/ask/resolve?${query}`, {
+      headers: { Accept: 'application/json' },
+    })
+    if (!res.ok) {
+      off = true
+      return
+    }
+    const data = (await res.json())?.data ?? {}
+    if (typeof data.label === 'string' && data.label.trim()) label = data.label.trim()
+    for (const product of products) {
+      const id = data.by_path?.[productPath(product)] ?? (codeOf(product) ? data.by_sku?.[codeOf(product)] : undefined)
+      ids.set(productPath(product), Number.isInteger(id) && id > 0 ? id : null)
+    }
+  } catch {
+    off = true // network or CORS refusal: no buttons
+  }
+  listeners.forEach((fn) => fn())
+}
+
+/**
+ * The Ask us… button's label and a function giving a product's Stasht id (null:
+ * no button). Looks up the products shown, 50 at a time, in the browser only.
+ */
+export function useStashtAsk(products) {
+  const [, setVersion] = useState(0)
+
+  useEffect(() => {
+    if (!STASHT_ASK_US_ON) return undefined
+    const bump = () => setVersion((v) => v + 1)
+    listeners.add(bump)
+    return () => listeners.delete(bump)
+  }, [])
+
+  useEffect(() => {
+    if (!STASHT_ASK_US_ON || off || !Array.isArray(products)) return
+    const todo = products.filter((p) => p && p.slug && p.categorySlug && !ids.has(productPath(p)))
+    if (todo.length === 0) return
+    for (const p of todo) ids.set(productPath(p), null) // being looked up
+    for (let i = 0; i < todo.length; i += BATCH) lookUp(todo.slice(i, i + BATCH))
+  }, [products])
+
+  return {
+    label,
+    idFor: (product) => (STASHT_ASK_US_ON && product ? ids.get(productPath(product)) ?? null : null),
+  }
+}
+
+/** Opens Front Desk about this product (the widget-loader.js API). */
+export function askAbout(id, name) {
+  try {
+    return window.StashtFrontDesk?.ask?.({ id, name, surface: 'site', widget: STASHT_WIDGET_ID }) ?? false
+  } catch {
+    return false
+  }
+}
