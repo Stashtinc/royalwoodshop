@@ -7,6 +7,7 @@ import PageHeader from './components/PageHeader'
 import Footer from './components/Footer'
 import NewsletterSignup from './components/NewsletterSignup'
 import GoogleTagManager from './components/GoogleTagManager'
+import { STASHT_WIDGET_HOST, STASHT_WIDGET_ID } from './lib/stasht-front-desk'
 import royalEdgeHero from './assets/images/royal-edge-hero.jpg'
 import lightOakTexture from './assets/images/light-oak-texture.png'
 import navCatsJson from './data/navCategories.json'
@@ -102,7 +103,7 @@ export default function Root() {
       <div data-print="hide"><Footer /></div>
       {/* Contact Us widget (Stasht Studio). Public pages only — the admin and
           the printable work order are bare layouts above and never load it. */}
-      <script src="https://studio.stasht.com/widget-loader.js" data-widget-id="w_rjsqmjyrar" async />
+      <script src={`${STASHT_WIDGET_HOST}/widget-loader.js`} data-widget-id={STASHT_WIDGET_ID} async />
     </div>
   )
 }
