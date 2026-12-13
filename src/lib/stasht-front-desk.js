@@ -10,7 +10,9 @@ import { useEffect, useState } from 'react'
 import { productPath } from '../data/catalogue'
 
 // The same widget root.jsx loads (keep the two in step).
-export const STASHT_WIDGET_ID = 'w_rjsqmjyrar'
+// Production's widget unless the build sets VITE_STASHT_WIDGET_ID (staging has its own
+// widget, so testing there never switches anything on for the live site).
+export const STASHT_WIDGET_ID = import.meta.env.VITE_STASHT_WIDGET_ID || 'w_rjsqmjyrar'
 // Where the widget itself loads from: production Stasht Studio unless the build sets
 // VITE_STASHT_WIDGET_HOST (staging: https://test.stasht.com, Stasht's staging Studio, so
 // the staging site shows Front Desk changes before they reach production).
