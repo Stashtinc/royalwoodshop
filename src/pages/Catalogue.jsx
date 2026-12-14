@@ -213,8 +213,9 @@ function Views({ product }) {
 
 /**
  * Stasht Front Desk's "Ask us…" (staging-only demo, src/lib/stasht-front-desk.js):
- * opens the chat about this product. Outside the card's link, so it is its own
- * button and never navigates.
+ * opens the chat about this product. A small left-aligned outlined button under the
+ * card's details (Chris, 14 Dec 2026: the full-width buttons overpowered the catalogue).
+ * Outside the card's link, so it is its own button and never navigates.
  */
 function AskUsButton({ product, ask }) {
   const short = ask.label.replace(/[\s.…]+$/u, '') || 'Ask us'
@@ -224,7 +225,7 @@ function AskUsButton({ product, ask }) {
       data-stasht-ask={ask.id}
       aria-label={`${short} about ${product.name}`}
       onClick={() => askAbout(ask.id, product.name)}
-      className="w-full rounded-lg border border-royal-blue px-4 py-2.5 font-sans text-sm font-medium text-royal-blue transition-colors hover:bg-royal-blue hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue"
+      className="rounded-md border border-royal-blue bg-white px-3 py-1.5 font-sans text-[13px] leading-[18px] font-medium text-royal-blue transition-colors hover:bg-royal-blue hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue"
     >
       {ask.label}
     </button>
@@ -240,7 +241,7 @@ function ProductCard({ product, query = '', isAdmin = false, ask = null }) {
         <Link to={productPath(product)} className="flex flex-1 flex-col">
           <ProductCardBody product={product} query={query} isAdmin={isAdmin} />
         </Link>
-        <div className="px-4 pb-4">
+        <div className="-mt-1.5 px-4 pb-4">
           <AskUsButton product={product} ask={ask} />
         </div>
       </div>
