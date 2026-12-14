@@ -52,14 +52,38 @@ async function lookUp(products) {
     }
     const data = (await res.json())?.data ?? {}
     if (typeof data.label === 'string' && data.label.trim()) label = data.label.trim()
+    const shown = []
     for (const product of products) {
       const id = data.by_path?.[productPath(product)] ?? (codeOf(product) ? data.by_sku?.[codeOf(product)] : undefined)
-      ids.set(productPath(product), Number.isInteger(id) && id > 0 ? id : null)
+      const ok = Number.isInteger(id) && id > 0
+      ids.set(productPath(product), ok ? id : null)
+      if (ok) shown.push(id)
     }
+    reportViews(shown)
   } catch {
     off = true // network or CORS refusal: no buttons
   }
   listeners.forEach((fn) => fn())
+}
+
+/**
+ * Tells Stasht which products just showed an Ask us… button, for Front Desk's
+ * "Ask us" report (card views; the tap itself is counted by the widget). A plain
+ * form beacon, so the browser sends it without a CORS check and never waits on it.
+ * Stasht counts each product once a day per visitor.
+ */
+function reportViews(productIds) {
+  if (productIds.length === 0) return
+  try {
+    const body = new URLSearchParams({ event: 'view', surface: 'site' })
+    for (const id of productIds.slice(0, BATCH)) body.append('product_ids[]', String(id))
+    const url = `${STASHT_API}/widgets/${encodeURIComponent(STASHT_WIDGET_ID)}/ask-events`
+    if (!(navigator.sendBeacon && navigator.sendBeacon(url, body))) {
+      fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body }).catch(() => {})
+    }
+  } catch {
+    // never let counting get in the way of the page
+  }
 }
 
 /**
