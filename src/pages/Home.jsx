@@ -11,8 +11,13 @@ export default function Home() {
 
   useEffect(() => {
     if (!hash) return
-    const el = document.querySelector(hash)
-    el?.scrollIntoView({ behavior: 'smooth' })
+    // Wait until the route has settled (ScrollRestoration runs on navigation
+    // and would otherwise cut the smooth scroll short), then glide down.
+    const id = setTimeout(() => {
+      const el = document.querySelector(hash)
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 50)
+    return () => clearTimeout(id)
   }, [hash])
 
   return (
