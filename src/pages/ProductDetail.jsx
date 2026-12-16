@@ -33,8 +33,9 @@ function PrintIcon() {
 /**
  * Stasht Front Desk's "Ask us…" (staging-only demo, src/lib/stasht-front-desk.js):
  * opens the chat about this product. Chris (16 Dec 2026): on the product page, not
- * the catalogue cards, first in the buttons row and in blue, before Download Spec
- * Sheet and Print. Nothing renders unless VITE_STASHT_ASK_US=on and Stasht knows
+ * the catalogue cards, first in the buttons row, before Download Spec Sheet and
+ * Print. Same outlined blue button as on the cards, filling blue on hover (Chris:
+ * blue, not a solid fill). Nothing renders unless VITE_STASHT_ASK_US=on and Stasht knows
  * the product.
  */
 function AskUsButton({ product }) {
@@ -49,7 +50,7 @@ function AskUsButton({ product }) {
       data-stasht-ask={id}
       aria-label={`${short} about ${product.name}`}
       onClick={() => askAbout(id, product.name)}
-      className="flex items-center gap-2 rounded-lg border border-royal-blue bg-royal-blue px-6 py-3 font-sans text-sm font-medium text-white transition-colors hover:border-royal-blue-dark hover:bg-royal-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue print:hidden"
+      className="flex items-center gap-2 rounded-lg border border-royal-blue bg-white px-6 py-3 font-sans text-sm font-medium text-royal-blue transition-colors hover:bg-royal-blue hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue print:hidden"
     >
       {ask.label}
     </button>
