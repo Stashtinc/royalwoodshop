@@ -109,7 +109,7 @@ export default function Header({ navCategories = navCatsJson }) {
             <div key={link.label} className="group/item flex h-full items-center">
               {link.to ? (
                 <Link
-                  to={link.menu === 'products' ? '/#products' : link.to}
+                  to={link.to}
                   onClick={(e) => {
                     if (onHome && link.menu === 'products') {
                       e.preventDefault()
@@ -303,7 +303,7 @@ export default function Header({ navCategories = navCatsJson }) {
                       setMenuOpen(false)
                       setOpenMobileMenu(null)
                       if (onHome) scrollToProducts()
-                      else navigate('/#products')
+                      else navigate('/', { state: { scrollTo: 'products' } })
                       return
                     }
                     setOpenMobileMenu((current) => (current === link.menu ? null : link.menu))
