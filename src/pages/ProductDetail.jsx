@@ -1,7 +1,8 @@
 import { Link, useParams, useNavigate } from 'react-router'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { catalogueProducts, productPath, relatedTo, speciesSummary, availabilityKeys, subsOf, isHeightSub } from '../data/catalogue'
 import { srcSet, thumbSrc, imageFit } from '../lib/images'
+import { askAbout, useStashtAsk } from '../lib/stasht-front-desk'
 
 function ChevronRight() {
   return (
@@ -26,6 +27,32 @@ function PrintIcon() {
       <path d="M4 6V1.5h8V6M4 12H2.5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H12M4 9.5h8v5H4v-5Z"
         stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  )
+}
+
+/**
+ * Stasht Front Desk's "Ask us…" (staging-only demo, src/lib/stasht-front-desk.js):
+ * opens the chat about this product. Chris (16 Dec 2026): on the product page, not
+ * the catalogue cards, first in the buttons row and in blue, before Download Spec
+ * Sheet and Print. Nothing renders unless VITE_STASHT_ASK_US=on and Stasht knows
+ * the product.
+ */
+function AskUsButton({ product }) {
+  const products = useMemo(() => [product], [product])
+  const ask = useStashtAsk(products)
+  const id = ask.idFor(product)
+  if (!id) return null
+  const short = ask.label.replace(/[\s.…]+$/u, '') || 'Ask us'
+  return (
+    <button
+      type="button"
+      data-stasht-ask={id}
+      aria-label={`${short} about ${product.name}`}
+      onClick={() => askAbout(id, product.name)}
+      className="flex items-center gap-2 rounded-lg border border-royal-blue bg-royal-blue px-6 py-3 font-sans text-sm font-medium text-white transition-colors hover:border-royal-blue-dark hover:bg-royal-blue-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue print:hidden"
+    >
+      {ask.label}
+    </button>
   )
 }
 
@@ -453,6 +480,7 @@ export default function ProductDetail({ product: productProp = null, related: re
 
               {/* CTAs */}
               <div className="flex flex-wrap gap-3">
+                <AskUsButton product={product} />
                 {/* Plain <a>, not <Link>: these are PDF files, not app routes */}
                 <a
                   href={`${productPath(product)}/spec-sheet.pdf?download=1`}
