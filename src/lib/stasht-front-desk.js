@@ -1,5 +1,5 @@
 // Stasht Front Desk (the Contact Us widget, loaded in root.jsx) and its "Ask us…"
-// button on product cards.
+// button on product pages (Chris, 16 Dec 2026: moved off the catalogue cards).
 //
 // The button is a STAGING-ONLY demo for now: it renders only when the site was
 // built with VITE_STASHT_ASK_US=on (set on the Railway staging environment, never

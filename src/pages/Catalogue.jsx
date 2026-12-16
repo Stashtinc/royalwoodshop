@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate, useRouteLoaderData, useSearchParams } f
 import EyeIcon from '../components/EyeIcon'
 import SearchResultsList from '../components/SearchResultsList'
 import { searchScore } from '../lib/product-search-match'
-import { askAbout, useStashtAsk } from '../lib/stasht-front-desk'
 
 // The Advanced search link and its fields are hidden. Set to true to show them again.
 const SHOW_ADVANCED_SEARCH = false
@@ -211,42 +210,9 @@ function Views({ product }) {
   )
 }
 
-/**
- * Stasht Front Desk's "Ask us…" (staging-only demo, src/lib/stasht-front-desk.js):
- * opens the chat about this product. A small left-aligned outlined button under the
- * card's details (Chris, 14 Dec 2026: the full-width buttons overpowered the catalogue).
- * Outside the card's link, so it is its own button and never navigates.
- */
-function AskUsButton({ product, ask }) {
-  const short = ask.label.replace(/[\s.…]+$/u, '') || 'Ask us'
-  return (
-    <button
-      type="button"
-      data-stasht-ask={ask.id}
-      aria-label={`${short} about ${product.name}`}
-      onClick={() => askAbout(ask.id, product.name)}
-      className="rounded-md border border-royal-blue bg-white px-3 py-1.5 font-sans text-[13px] leading-[18px] font-medium text-royal-blue transition-colors hover:bg-royal-blue hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue"
-    >
-      {ask.label}
-    </button>
-  )
-}
-
 const CARD_CLASS = 'group relative flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white transition-shadow duration-300 hover:shadow-lg'
 
-function ProductCard({ product, query = '', isAdmin = false, ask = null }) {
-  if (ask) {
-    return (
-      <div className={CARD_CLASS}>
-        <Link to={productPath(product)} className="flex flex-1 flex-col">
-          <ProductCardBody product={product} query={query} isAdmin={isAdmin} />
-        </Link>
-        <div className="-mt-1.5 px-4 pb-4">
-          <AskUsButton product={product} ask={ask} />
-        </div>
-      </div>
-    )
-  }
+function ProductCard({ product, query = '', isAdmin = false }) {
   return (
     <Link to={productPath(product)} className={CARD_CLASS}>
       <ProductCardBody product={product} query={query} isAdmin={isAdmin} />
@@ -709,8 +675,6 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
   const visibleCount = page * pageSize
   const hasMore = visibleCount < sorted.length
   const pageItems = sorted.slice(0, visibleCount)
-  // Staging-only "Ask us…" on the cards shown (nothing unless VITE_STASHT_ASK_US=on).
-  const stashtAsk = useStashtAsk(view === 'grid' ? pageItems : null)
 
   // Phone: the category being viewed, so its sub-categories can be tapped as pills.
   const phoneCat = useMemo(() => {
@@ -1168,8 +1132,7 @@ export default function Catalogue({ initialCategory = null, products = null, dbC
                     {view === 'grid' ? (
                       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
                         {group.items.map((product) => (
-                          <ProductCard key={product.id} product={product} query={search} isAdmin={isAdmin}
-                            ask={stashtAsk.idFor(product) ? { id: stashtAsk.idFor(product), label: stashtAsk.label } : null} />
+                          <ProductCard key={product.id} product={product} query={search} isAdmin={isAdmin} />
                         ))}
                       </div>
                     ) : (
