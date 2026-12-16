@@ -109,7 +109,7 @@ export default function Header({ navCategories = navCatsJson }) {
             <div key={link.label} className="group/item flex h-full items-center">
               {link.to ? (
                 <Link
-                  to={link.to}
+                  to={link.menu === 'products' ? '/#products' : link.to}
                   onClick={(e) => {
                     if (onHome && link.menu === 'products') {
                       e.preventDefault()
@@ -299,10 +299,11 @@ export default function Header({ navCategories = navCatsJson }) {
                   aria-expanded={openMobileMenu === link.menu}
                   aria-label={`Toggle ${link.label} submenu`}
                   onClick={() => {
-                    if (onHome && link.menu === 'products') {
+                    if (link.menu === 'products') {
                       setMenuOpen(false)
                       setOpenMobileMenu(null)
-                      scrollToProducts()
+                      if (onHome) scrollToProducts()
+                      else navigate('/#products')
                       return
                     }
                     setOpenMobileMenu((current) => (current === link.menu ? null : link.menu))
