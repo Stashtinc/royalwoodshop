@@ -7,7 +7,7 @@ export const termsBlocks = [
     "h": "Payment:"
   },
   {
-    "p": "We accept VISA, Mastercard, Debit, Cash and Certified Cheques."
+    "p": "We accept VISA, Mastercard, American Express, Debit, Cash and Certified Cheques."
   },
   {
     "h": "Return Policy:"
