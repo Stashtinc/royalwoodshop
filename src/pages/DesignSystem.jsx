@@ -95,8 +95,8 @@ export default function DesignSystem() {
               Defined as CSS custom properties in <code className="font-mono text-xs">@theme</code> in <code className="font-mono text-xs">index.css</code>. Available as Tailwind utilities (<code className="font-mono text-xs">bg-royal-blue</code>, <code className="font-mono text-xs">text-royal-blue</code>, etc.).
             </p>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
-              <Swatch name="Royal Blue" token="bg-royal-blue" hex="#0065AB" />
-              <Swatch name="Royal Blue Dark" token="bg-royal-blue-dark" hex="#004F87" />
+              <Swatch name="Royal Blue" token="bg-royal-blue" hex="#0C4880" />
+              <Swatch name="Royal Blue Dark" token="bg-royal-blue-dark" hex="#083A6B" />
               <Swatch name="Coffee Bean" token="bg-coffee-bean" hex="#24140D" />
               <Swatch name="Tundora" token="bg-tundora" hex="#343333" />
               <Swatch name="Parchment" token="bg-parchment" hex="#F1EFEA" textClass="text-tundora/60" />

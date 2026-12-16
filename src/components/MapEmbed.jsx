@@ -6,7 +6,7 @@ import 'leaflet/dist/leaflet.css'
 const COORDS = [44.0888, -79.4111]
 
 const PIN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="42" viewBox="0 0 30 42">
-    <path d="M15 0C6.716 0 0 6.716 0 15c0 9.941 13.5 24.75 14.1 25.425a1.2 1.2 0 0 0 1.8 0C16.5 39.75 30 24.941 30 15 30 6.716 23.284 0 15 0z" fill="#0065ab"/>
+    <path d="M15 0C6.716 0 0 6.716 0 15c0 9.941 13.5 24.75 14.1 25.425a1.2 1.2 0 0 0 1.8 0C16.5 39.75 30 24.941 30 15 30 6.716 23.284 0 15 0z" fill="#0C4880"/>
     <circle cx="15" cy="15" r="6" fill="white"/>
   </svg>`
 
@@ -49,7 +49,7 @@ export default function MapEmbed() {
       <Marker position={COORDS} icon={pinIcon}>
         <Popup className="royal-popup" closeButton={false} minWidth={200}>
           <div style={{ fontFamily: 'sans-serif' }}>
-            <p style={{ fontWeight: 700, fontSize: '14px', color: '#0065ab', margin: '0 0 8px' }}>
+            <p style={{ fontWeight: 700, fontSize: '14px', color: '#0C4880', margin: '0 0 8px' }}>
               The Royal Wood Shop
             </p>
             <p style={{ fontSize: '13px', color: '#444', margin: '0 0 4px' }}>
@@ -67,7 +67,7 @@ export default function MapEmbed() {
                 fontSize: '12px',
                 fontWeight: 600,
                 color: 'white',
-                background: '#0065ab',
+                background: '#0C4880',
                 borderRadius: '6px',
                 padding: '6px 14px',
                 textDecoration: 'none',
