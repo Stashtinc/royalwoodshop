@@ -257,7 +257,7 @@ export async function readFiles(files) {
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
-const BLUE = '#0065ab'
+const BLUE = '#0C4880'
 const INK = '#24140d'
 const MUTED = '#6b6b6b'
 
