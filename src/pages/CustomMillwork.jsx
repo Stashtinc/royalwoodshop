@@ -67,7 +67,7 @@ export default function CustomMillwork() {
           <div className="flex flex-col justify-center gap-5 px-6 py-16 lg:py-24 lg:pl-[max(2rem,calc((100vw-1280px)/2))] lg:pr-14">
             <Crumb title="Custom Millwork" onBlue />
             <h1 className="font-serif text-3xl leading-tight font-bold text-white lg:text-[44px]">
-              Custom Trim &amp; Mouldings
+              Custom Trim &amp; Door
             </h1>
             <p className="max-w-[540px] font-sans text-lg leading-relaxed text-white/80">
               The profile you need. Even when it isn&rsquo;t on the shelf.
