@@ -19,8 +19,8 @@ export const FONT_STACK = Object.fromEntries(FONT_OPTIONS.map((f) => [f.key, f.s
 /** Colour swatches offered beside each colour picker. */
 /** The Royal Wood Shop colours, from the design kit. Colour options are limited to these. */
 export const BRAND_COLORS = [
-  { name: 'Royal Blue', hex: '#0C4880' },
-  { name: 'Royal Blue Dark', hex: '#083A6B' },
+  { name: 'Royal Blue', hex: '#0065AB' },
+  { name: 'Royal Blue Dark', hex: '#004F87' },
   { name: 'Coffee Bean', hex: '#24140D' },
   { name: 'Tundora', hex: '#343333' },
   { name: 'Parchment', hex: '#F1EFEA' },
