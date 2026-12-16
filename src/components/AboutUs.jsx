@@ -35,7 +35,7 @@ export default function AboutUs() {
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform duration-300 group-hover:scale-110">
                   <svg width="28" height="28" viewBox="0 0 28 28" fill="none" className="ml-1">
-                    <path d="M8 4.5L23 14L8 23.5V4.5Z" fill="#0C4880" />
+                    <path d="M8 4.5L23 14L8 23.5V4.5Z" fill="#0065ab" />
                   </svg>
                 </div>
               </div>
