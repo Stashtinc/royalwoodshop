@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import NavDropdownPanel from './NavDropdownPanel'
 import SearchResultsList from './SearchResultsList'
 import useSiteSearch from '../hooks/useSiteSearch'
@@ -18,6 +18,16 @@ export default function Header({ navCategories = navCatsJson }) {
   const { query, setQuery, results } = useSiteSearch()
   const searchRef = useRef(null)
   const navigate = useNavigate()
+  const location = useLocation()
+  const onHome = location.pathname === '/'
+
+  // On the home page, Products scrolls down to the products section instead of
+  // opening the catalogue. Elsewhere it behaves as before.
+  function scrollToProducts() {
+    requestAnimationFrame(() => {
+      document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
+    })
+  }
 
   const closeSearch = useCallback(() => {
     setSearchOpen(false)
@@ -100,6 +110,13 @@ export default function Header({ navCategories = navCatsJson }) {
               {link.to ? (
                 <Link
                   to={link.to}
+                  state={link.state}
+                  onClick={(e) => {
+                    if (onHome && link.menu === 'products') {
+                      e.preventDefault()
+                      scrollToProducts()
+                    }
+                  }}
                   className="flex h-full items-center border-b-4 border-transparent px-4 font-body text-xs font-bold tracking-wide whitespace-nowrap text-gray-500 uppercase transition-colors hover:border-royal-blue hover:bg-parchment hover:text-royal-blue"
                 >
                   {link.label}
@@ -282,9 +299,16 @@ export default function Header({ navCategories = navCatsJson }) {
                   type="button"
                   aria-expanded={openMobileMenu === link.menu}
                   aria-label={`Toggle ${link.label} submenu`}
-                  onClick={() =>
+                  onClick={() => {
+                    if (link.menu === 'products') {
+                      setMenuOpen(false)
+                      setOpenMobileMenu(null)
+                      if (onHome) scrollToProducts()
+                      else navigate('/', { state: { scrollTo: 'products' } })
+                      return
+                    }
                     setOpenMobileMenu((current) => (current === link.menu ? null : link.menu))
-                  }
+                  }}
                   className="flex w-full items-center justify-between py-2 text-left"
                 >
                   <span className="font-body text-sm font-bold tracking-widest text-gray-500 uppercase">

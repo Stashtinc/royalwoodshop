@@ -210,12 +210,19 @@ function Views({ product }) {
   )
 }
 
+const CARD_CLASS = 'group relative flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white transition-shadow duration-300 hover:shadow-lg'
+
 function ProductCard({ product, query = '', isAdmin = false }) {
   return (
-    <Link
-      to={productPath(product)}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white transition-shadow duration-300 hover:shadow-lg"
-    >
+    <Link to={productPath(product)} className={CARD_CLASS}>
+      <ProductCardBody product={product} query={query} isAdmin={isAdmin} />
+    </Link>
+  )
+}
+
+function ProductCardBody({ product, query, isAdmin }) {
+  return (
+    <>
       {/* Profile drawings are wide technical illustrations — contain, never
           crop, or the detail a customer is reading gets cut off. */}
       <div className={`aspect-[4/3] w-full overflow-hidden bg-white ${imageFit(product.imageRole).pad ? 'p-4' : ''}`}>
@@ -310,7 +317,7 @@ function ProductCard({ product, query = '', isAdmin = false }) {
           )}
         </div>
       </div>
-    </Link>
+    </>
   )
 }
 

@@ -463,6 +463,7 @@ export default function Hero() {
                     {link.to ? (
                       <Link
                         to={link.to}
+                        state={link.state}
                         className="flex h-full w-full items-center justify-center border-b-4 border-transparent font-body text-xs font-bold tracking-wide whitespace-nowrap text-gray-500 uppercase transition-colors hover:border-royal-blue hover:bg-parchment hover:text-royal-blue"
                       >
                         {link.label}
