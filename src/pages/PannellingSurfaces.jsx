@@ -45,6 +45,22 @@ const products = [
   },
 ]
 
+// Each card opens the catalogue's Wall & Ceiling Panelling category, narrowed to
+// its own subcategory (the names must match the catalogue's subcategory names).
+const PANELLING_PATH = '/products/wall-ceiling-panelling'
+const SUB_FOR = {
+  'v-groove': 'V-Groove',
+  shiplap: 'Shiplap',
+  beadboard: 'Beadboard',
+  'applied-moulding': 'Applied Moulding',
+  'pre-finished': 'Pre-Finished',
+  'acoustic-panel': 'Acoustic Wall Panel',
+}
+
+function catalogueLink(id) {
+  return `${PANELLING_PATH}?sub=${encodeURIComponent(SUB_FOR[id])}`
+}
+
 export default function PannellingSurfaces() {
   return (
     <>
@@ -87,7 +103,7 @@ export default function PannellingSurfaces() {
                   </p>
                   <div className="mt-auto pt-4">
                     <Link
-                      to="/products/trim-mouldings?sub=Tongue+%26+Groove"
+                      to={catalogueLink(product.id)}
                       className="font-sans text-sm font-medium text-royal-blue transition-colors hover:text-royal-blue-dark"
                     >
                       View Profiles &rarr;
@@ -117,7 +133,7 @@ export default function PannellingSurfaces() {
               Visit the Showroom
             </Link>
             <Link
-              to="/products/trim-mouldings?sub=Tongue+%26+Groove"
+              to={PANELLING_PATH}
               className="rounded-lg border border-royal-blue px-6 py-3 font-sans text-base font-medium text-royal-blue transition-colors hover:bg-royal-blue hover:text-white"
             >
               Browse All Panelling
