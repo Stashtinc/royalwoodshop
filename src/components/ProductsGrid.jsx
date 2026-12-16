@@ -5,7 +5,7 @@ import { useCategoryName } from '../lib/categoryNames'
 export default function ProductsGrid() {
   const categoryName = useCategoryName()
   return (
-    <section id="products" className="w-full bg-[#fbfbfb] py-10 lg:py-24">
+    <section id="products" className="w-full scroll-mt-24 bg-[#fbfbfb] py-10 lg:py-24">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-14 px-6 lg:px-8">
         <div className="flex flex-col items-center gap-3 text-center">
           <h2 className="font-serif text-3xl font-bold text-royal-blue lg:text-[36px]">
