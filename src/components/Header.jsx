@@ -110,6 +110,7 @@ export default function Header({ navCategories = navCatsJson }) {
               {link.to ? (
                 <Link
                   to={link.to}
+                  state={link.state}
                   onClick={(e) => {
                     if (onHome && link.menu === 'products') {
                       e.preventDefault()
