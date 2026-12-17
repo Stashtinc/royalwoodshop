@@ -468,14 +468,14 @@ export default function CataloguePreview({ title, coverDate, coverImage, coverOp
             {/* Product pages, two across, exactly as printed; tap a page to list its items below */}
             {pages.map((page, p) => (
               <div key={page.key} className="group relative" style={{ width: cellW, height: cellH }}>
-                <PageFace scale={scale} page={page} index={p} showPrices={showPrices} selected={chosen === p} onClick={() => setSelected(p)} />
+                {/* The whole page opens its editor; the Edit label only shows on hover */}
+                <PageFace scale={scale} page={page} index={p} showPrices={showPrices} selected={chosen === p} onClick={() => { setSelected(p); setEditing(p) }} />
                 {page.custom && (
                   <span className="pointer-events-none absolute left-2 top-2 z-30 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800">Custom</span>
                 )}
-                <button type="button" onClick={(e) => { e.stopPropagation(); setSelected(p); setEditing(p) }}
-                  className="absolute right-2 top-2 z-30 rounded border border-gray-300 bg-white px-2 py-1 text-xs font-medium text-gray-700 opacity-0 shadow transition-opacity hover:border-royal-blue group-focus-within:opacity-100 group-hover:opacity-100">
+                <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 z-30 rounded border border-gray-300 bg-white px-2 py-1 text-xs font-medium text-gray-700 opacity-0 shadow transition-opacity group-hover:opacity-100">
                   Edit
-                </button>
+                </span>
               </div>
             ))}
           </div>
