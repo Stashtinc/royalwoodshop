@@ -198,3 +198,10 @@ select:not([multiple]):not([size]) {
 .table-scroll-x::-webkit-scrollbar-track { background: #f3f4f6; }
 .table-scroll-x::-webkit-scrollbar-thumb { background: #9ca3af; border-radius: 6px; }
 .table-scroll-x::-webkit-scrollbar-thumb:hover { background: #6b7280; }
+
+/* The body of a wide table: scrolls sideways but hides its own bar (TableScroll shows one above). */
+.table-scroll-body {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.table-scroll-body::-webkit-scrollbar { display: none; }
