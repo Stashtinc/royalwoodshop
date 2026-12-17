@@ -40,6 +40,7 @@ export async function getPrintCatalogue(id) {
   if (!cat) return null
   const rows = await db.select({
     itemId: printCatalogueItems.id,
+    hidden: printCatalogueItems.hidden,
     productId: products.id,
     name: products.name,
     productCode: products.productCode,
@@ -97,6 +98,16 @@ export async function addProductToCatalogue(catalogueId, productId) {
     .values({ catalogueId: cid, productId: Number(productId), sortOrder: max + 10 })
     .onConflictDoNothing()
   await touchCatalogue(cid)
+}
+
+/** Hides a product in a catalogue (it stays listed and ticked, but is left out of the PDF) or shows it again. */
+export async function setItemHidden(catalogueId, itemId, hidden) {
+  const db = await getDb()
+  await db.update(printCatalogueItems).set({ hidden: Boolean(hidden) }).where(and(
+    eq(printCatalogueItems.id, Number(itemId)),
+    eq(printCatalogueItems.catalogueId, Number(catalogueId)),
+  ))
+  await touchCatalogue(catalogueId)
 }
 
 /** Takes one product out of a catalogue. The product itself is not touched. */
