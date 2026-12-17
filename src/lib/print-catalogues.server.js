@@ -117,6 +117,7 @@ export async function searchProductsForCatalogue(q, limit = 50, offset = 0, filt
   const sortLevels = parseSorts(sorts)
   // Each filter takes a list of values; a product matches if it has any of them.
   const categoryIds = toNumberList(filters.category)
+  const catalogueId = Number(filters.catalogueId) || 0
   const subcategoryIds = toNumberList(filters.subcategory)
   const speciesValues = toList(filters.species)
   const availabilityValues = toList(filters.availability)
@@ -155,6 +156,10 @@ export async function searchProductsForCatalogue(q, limit = 50, offset = 0, filt
       ) : undefined,
     ))
     .orderBy(
+      // With a catalogue given, its products come first, in the order the PDF uses. Others follow.
+      ...(catalogueId
+        ? [sql`(select ${printCatalogueItems.sortOrder} from ${printCatalogueItems} where ${printCatalogueItems.catalogueId} = ${catalogueId} and ${printCatalogueItems.productId} = ${products.id}) asc nulls last`]
+        : []),
       // Each level sorts within the one before it, like sorting in a spreadsheet. Empty values go last.
       ...sortLevels.flatMap(({ key, dir }) => key === "code"
         // CAS- and BAS- codes sort as one group, so they stay together; the code orders within the group.
