@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Form, Link, useActionData, useLoaderData, useNavigate, useNavigation, useRevalidator } from 'react-router'
 import { requireUser } from '../../lib/auth.server'
-import { listInbox, deleteInboxItems } from '../../lib/inbox.server.js'
+import { listInbox, deleteInboxItems, markManyRead } from '../../lib/inbox.server.js'
 import { log } from '../../lib/activity.server.js'
 import StatusBadge from '../../components/admin/StatusBadge'
 
@@ -10,7 +10,7 @@ export async function loader({ request }) {
   return { rows: await listInbox() }
 }
 
-/** Bulk delete. Each checked row arrives as "kind:id". Only ever removes what was ticked. */
+/** Bulk actions. Each checked row arrives as "kind:id". Only ever changes what was ticked. */
 export async function action({ request }) {
   const user = await requireUser(request)
   const f = await request.formData()
@@ -19,6 +19,11 @@ export async function action({ request }) {
     return { kind, id: Number(id) }
   }).filter((s) => (s.kind === 'enquiry' || s.kind === 'quote') && Number.isInteger(s.id))
   if (!selected.length) return { error: 'Nothing was selected.' }
+
+  if (f.get('intent') === 'read') {
+    const marked = await markManyRead(selected)
+    return { marked }
+  }
 
   const removed = await deleteInboxItems(selected)
   await log(user, 'inbox.delete', {
@@ -98,6 +103,11 @@ export default function Inbox() {
         </p>
       </div>
 
+      {result?.marked !== undefined && (
+        <p className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 font-sans text-sm text-green-700">
+          Marked {result.marked} as read.
+        </p>
+      )}
       {result?.removed !== undefined && (
         <p className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 font-sans text-sm text-green-700">
           Deleted {result.removed} {result.removed === 1 ? 'entry' : 'entries'}.
@@ -115,6 +125,8 @@ export default function Inbox() {
         <Form
           method="post"
           onSubmit={(e) => {
+            // Only delete asks for confirmation. Mark as read changes nothing permanent.
+            if (e.nativeEvent.submitter?.value !== 'delete') return
             const n = picked.size
             const ok = window.confirm(
               `Permanently delete ${n} ${n === 1 ? 'entry' : 'entries'}? Quote attachments are deleted too. This cannot be undone.`,
@@ -154,13 +166,26 @@ export default function Inbox() {
               {picked.size > 0 ? `${picked.size} selected` : 'Select all'}
             </label>
             {picked.size > 0 && (
-              <button
-                type="submit"
-                disabled={busy}
-                className="rounded-lg bg-red-600 px-4 py-2 font-sans text-sm font-medium text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                {busy ? 'Deleting…' : `Delete selected (${picked.size})`}
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="submit"
+                  name="intent"
+                  value="read"
+                  disabled={busy}
+                  className="rounded-lg bg-royal-blue px-4 py-2 font-sans text-sm font-medium text-white hover:bg-royal-blue-dark disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Mark as read ({picked.size})
+                </button>
+                <button
+                  type="submit"
+                  name="intent"
+                  value="delete"
+                  disabled={busy}
+                  className="rounded-lg bg-red-600 px-4 py-2 font-sans text-sm font-medium text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {busy ? 'Working…' : `Delete selected (${picked.size})`}
+                </button>
+              </div>
             )}
           </div>
 

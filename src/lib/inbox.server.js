@@ -120,6 +120,25 @@ export async function markRead(kind, id) {
   await db.update(table).set({ readAt: new Date() }).where(and(eq(table.id, id), isNull(table.readAt)))
 }
 
+/** Marks the chosen enquiries and quote requests as read. Returns how many were unread before. */
+export async function markManyRead(selected) {
+  const db = await getDb()
+  const enquiryIds = selected.filter((s) => s.kind === 'enquiry').map((s) => s.id)
+  const quoteIds = selected.filter((s) => s.kind === 'quote').map((s) => s.id)
+  let marked = 0
+  if (enquiryIds.length) {
+    const rows = await db.update(contactMessages).set({ readAt: new Date() })
+      .where(and(inArray(contactMessages.id, enquiryIds), isNull(contactMessages.readAt))).returning({ id: contactMessages.id })
+    marked += rows.length
+  }
+  if (quoteIds.length) {
+    const rows = await db.update(quoteRequests).set({ readAt: new Date() })
+      .where(and(inArray(quoteRequests.id, quoteIds), isNull(quoteRequests.readAt))).returning({ id: quoteRequests.id })
+    marked += rows.length
+  }
+  return marked
+}
+
 export async function getQuoteFile(id) {
   const db = await getDb()
   const [f] = await db.select().from(quoteFiles).where(eq(quoteFiles.id, id)).limit(1)
