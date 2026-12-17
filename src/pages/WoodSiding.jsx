@@ -1,6 +1,7 @@
 import { Crumb, ServiceCta } from '../components/service/ServiceShell'
 import woodSidingImage from '../assets/images/cat-wood-composite.jpg'
 import DownloadList from '../components/DownloadList'
+import TableScroll from '../components/TableScroll'
 
 /**
  * Wood Siding: Cape Cod pre-finished Canadian siding. The copy is the client's,
@@ -112,7 +113,7 @@ const TRIM_SPECS_RIGHT = {
 
 function TrimSpecTable({ spec }) {
   return (
-    <div className="table-scroll-x rounded-2xl border border-gray-100 bg-white">
+    <TableScroll className="rounded-2xl border border-gray-100 bg-white">
       <div className="flex h-24 items-center justify-center bg-[#fbfbfb] p-4">
         <img src={spec.image} alt={spec.imageAlt} className="max-h-full max-w-full object-contain" loading="lazy" />
       </div>
@@ -132,7 +133,7 @@ function TrimSpecTable({ spec }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   )
 }
 

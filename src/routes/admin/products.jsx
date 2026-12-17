@@ -10,6 +10,7 @@ import { thumbSrc } from '../../lib/images'
 import Pagination from '../../components/admin/Pagination'
 import { ConfirmForm } from '../../components/admin/ConfirmDialog'
 import SectionTabs from '../../components/admin/SectionTabs'
+import TableScroll from '../../components/TableScroll'
 
 
 /** Status views besides the default (everything not archived). */
@@ -494,7 +495,7 @@ export default function Products() {
       <Pagination page={page} pages={pages} total={total} perPage={perPage} />
 
       <div className={`overflow-hidden rounded-2xl border border-gray-200 bg-white transition-opacity ${searching ? 'opacity-60' : ''}`}>
-        <div className="table-scroll-x">
+        <TableScroll>
         <table className="w-full min-w-[68rem] text-left text-sm">
           <thead className="border-b border-gray-200 bg-gray-50">
             <tr className="text-xs font-bold tracking-wide text-gray-500 uppercase">
@@ -611,7 +612,7 @@ export default function Products() {
             )}
           </tbody>
         </table>
-        </div>
+        </TableScroll>
       </div>
 
       <Pagination page={page} pages={pages} total={total} perPage={perPage} compact />
