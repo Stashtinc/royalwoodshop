@@ -189,7 +189,7 @@ export default function Inbox() {
             )}
           </div>
 
-          <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+          <div className="table-scroll-x rounded-lg border border-gray-200 bg-white">
             <table className="w-full min-w-[720px] text-left font-sans text-sm">
               <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 <tr>

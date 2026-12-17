@@ -112,7 +112,7 @@ const TRIM_SPECS_RIGHT = {
 
 function TrimSpecTable({ spec }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white">
+    <div className="table-scroll-x rounded-2xl border border-gray-100 bg-white">
       <div className="flex h-24 items-center justify-center bg-[#fbfbfb] p-4">
         <img src={spec.image} alt={spec.imageAlt} className="max-h-full max-w-full object-contain" loading="lazy" />
       </div>
