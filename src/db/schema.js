@@ -521,6 +521,7 @@ export const printCatalogueItems = pgTable('print_catalogue_items', {
   catalogueId: integer('catalogue_id').notNull().references(() => printCatalogues.id, { onDelete: 'cascade' }),
   productId: integer('product_id').notNull().references(() => products.id, { onDelete: 'cascade' }),
   sortOrder: integer('sort_order').notNull().default(0),
+  hidden: boolean('hidden').notNull().default(false),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => ({
   uniq: uniqueIndex('print_catalogue_items_unique').on(t.catalogueId, t.productId),
