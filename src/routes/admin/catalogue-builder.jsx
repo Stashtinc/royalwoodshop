@@ -16,6 +16,7 @@ import CataloguePreview from '../../components/admin/CataloguePreview'
 import { CoverStyleFields, FontFields, StyleSaveBar } from '../../components/admin/CatalogueStyleForm'
 import { DEFAULT_STYLE, normalizeStoredStyle, normalizeStyle } from '../../lib/catalogue-style'
 import { useDragReorder } from '../../components/admin/useDragReorder'
+import TableScroll from '../../components/TableScroll'
 
 const PICKER_PAGE = 50
 const SORT_LABEL = { default: 'Category, sub-category, code', name: 'Name', code: 'Product code', category: 'Category', subcategory: 'Sub-category', species: 'Species', availability: 'Availability', price: 'Price' }
@@ -401,7 +402,7 @@ export default function CatalogueBuilder() {
               <button type="button" onClick={() => setSelected(fromCatalogue())} className="px-2 text-sm text-gray-500 hover:text-gray-800">Reset</button>
             </Form>
           )}
-          <div className="mt-4 table-scroll-x rounded-xl border border-gray-200 bg-white">
+          <TableScroll className="mt-4  rounded-xl border border-gray-200 bg-white">
             <table className="min-w-[960px] w-full text-left text-xs">
               <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold uppercase text-gray-500">
                 <tr>
@@ -459,7 +460,7 @@ export default function CatalogueBuilder() {
                 })}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
           <div ref={sentinelRef} className="py-3 text-center text-xs text-gray-500" aria-live="polite">
             {loading ? 'Loading more products…' : hasMore ? 'Keep scrolling for more' : `${results.length} product${results.length === 1 ? '' : 's'} · archived products are not listed`}
           </div>
