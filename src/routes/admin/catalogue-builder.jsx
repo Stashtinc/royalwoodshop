@@ -257,7 +257,12 @@ export default function CatalogueBuilder() {
   const archivedSaved = catalogue.items
     .filter((i) => i.status === 'archived' && (view === 'all' || selected.has(i.productId)))
     .map((i) => ({ id: i.productId, name: i.name, productCode: i.productCode, image: i.image, imageWidth: i.imageWidth, category: i.category, species: i.species, availability: i.availability, status: 'archived' }))
-  const displayRows = [...archivedSaved, ...results]
+  // The Selected view lists products in catalogue order, the same order the PDF uses.
+  const catalogueRank = new Map(order.map((item, i) => [item.productId, i]))
+  const orderedResults = view === 'selected'
+    ? [...results].sort((a, b) => (catalogueRank.get(a.id) ?? 1e9) - (catalogueRank.get(b.id) ?? 1e9))
+    : results
+  const displayRows = [...archivedSaved, ...orderedResults]
   const selectedKey = [...selected.keys()].sort((x, y) => x - y).join(',')
   useEffect(() => {
     if (view !== 'selected') return
