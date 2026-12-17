@@ -12,6 +12,8 @@ export function pickerFilters(searchParams) {
     species: searchParams.get('species') ?? '',
     availability: searchParams.get('availability') ?? '',
     status: searchParams.get('status') ?? '',
+    // The catalogue being edited: its products are listed first, in the PDF's order.
+    catalogueId: searchParams.get('catalogue') ?? '',
     // "key:dir,key:dir", e.g. category:asc,code:desc. Empty means the default.
     sorts: searchParams.get('sorts') ?? '',
   }
