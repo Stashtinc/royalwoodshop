@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * A wide table with a horizontal scrollbar above and below it. The two bars move together,
- * so a mouse user can scroll sideways from either end of a long list.
+ * A wide table with a horizontal scrollbar above it. The table body scrolls sideways too
+ * (trackpad, Shift + wheel), but its own bar is hidden, since the list is infinite and a bar
+ * at the bottom could never be reached.
  */
 export default function TableScroll({ className = '', children }) {
   const bodyRef = useRef(null)
@@ -29,7 +30,7 @@ export default function TableScroll({ className = '', children }) {
       <div ref={topRef} onScroll={fromTop} className="table-scroll-x" aria-hidden="true">
         <div style={{ width, height: 1 }} />
       </div>
-      <div ref={bodyRef} onScroll={fromBody} className="table-scroll-x">
+      <div ref={bodyRef} onScroll={fromBody} className="table-scroll-body">
         {children}
       </div>
     </div>
