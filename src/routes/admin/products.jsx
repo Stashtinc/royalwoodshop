@@ -494,7 +494,7 @@ export default function Products() {
       <Pagination page={page} pages={pages} total={total} perPage={perPage} />
 
       <div className={`overflow-hidden rounded-2xl border border-gray-200 bg-white transition-opacity ${searching ? 'opacity-60' : ''}`}>
-        <div className="overflow-x-auto">
+        <div className="table-scroll-x">
         <table className="w-full min-w-[68rem] text-left text-sm">
           <thead className="border-b border-gray-200 bg-gray-50">
             <tr className="text-xs font-bold tracking-wide text-gray-500 uppercase">

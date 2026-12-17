@@ -401,7 +401,7 @@ export default function CatalogueBuilder() {
               <button type="button" onClick={() => setSelected(fromCatalogue())} className="px-2 text-sm text-gray-500 hover:text-gray-800">Reset</button>
             </Form>
           )}
-          <div className="mt-4 overflow-x-auto rounded-xl border border-gray-200 bg-white">
+          <div className="mt-4 table-scroll-x rounded-xl border border-gray-200 bg-white">
             <table className="min-w-[960px] w-full text-left text-xs">
               <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold uppercase text-gray-500">
                 <tr>

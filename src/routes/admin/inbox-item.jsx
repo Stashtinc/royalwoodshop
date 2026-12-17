@@ -69,7 +69,7 @@ export default function InboxItem() {
       {item.items.length > 0 && (
         <section className="flex flex-col gap-2">
           <h2 className="font-serif text-lg font-bold text-tundora">Products requested</h2>
-          <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+          <div className="table-scroll-x rounded-lg border border-gray-200 bg-white">
             <table className="w-full text-left font-sans text-sm">
               <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 <tr>

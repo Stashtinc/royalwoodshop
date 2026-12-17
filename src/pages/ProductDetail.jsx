@@ -324,7 +324,7 @@ export default function ProductDetail({ product: productProp = null, related: re
       fullWidth: true,
       render: uniqueSpecies.length
         ? () => (
-            <div className="overflow-x-auto">
+            <div className="table-scroll-x">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-gray-200">
