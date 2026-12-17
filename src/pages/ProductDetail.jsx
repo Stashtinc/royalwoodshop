@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { catalogueProducts, productPath, relatedTo, speciesSummary, availabilityKeys, subsOf, isHeightSub } from '../data/catalogue'
 import { srcSet, thumbSrc, imageFit } from '../lib/images'
 import { askAbout, useStashtAsk } from '../lib/stasht-front-desk'
+import TableScroll from '../components/TableScroll'
 
 function ChevronRight() {
   return (
@@ -324,7 +325,7 @@ export default function ProductDetail({ product: productProp = null, related: re
       fullWidth: true,
       render: uniqueSpecies.length
         ? () => (
-            <div className="overflow-x-auto">
+            <TableScroll>
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-gray-200">
@@ -383,7 +384,7 @@ export default function ProductDetail({ product: productProp = null, related: re
                   })}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
           )
         : null,
     },

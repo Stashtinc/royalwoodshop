@@ -4,6 +4,7 @@ import { requireUser } from '../../lib/auth.server'
 import { listInbox, deleteInboxItems, markManyRead } from '../../lib/inbox.server.js'
 import { log } from '../../lib/activity.server.js'
 import StatusBadge from '../../components/admin/StatusBadge'
+import TableScroll from '../../components/TableScroll'
 
 export async function loader({ request }) {
   await requireUser(request)
@@ -189,7 +190,7 @@ export default function Inbox() {
             )}
           </div>
 
-          <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+          <TableScroll className="rounded-lg border border-gray-200 bg-white">
             <table className="w-full min-w-[720px] text-left font-sans text-sm">
               <thead className="border-b border-gray-200 bg-gray-50 text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 <tr>
@@ -241,7 +242,7 @@ export default function Inbox() {
                 })}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
         </Form>
       )}
     </div>
