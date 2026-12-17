@@ -68,6 +68,7 @@ export function Layout({ children }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="p:domain_verify" content="b3f729c79ea58855942d050083dbc91d" />
         <Meta />
         <Links />
       </head>
