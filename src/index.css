@@ -191,8 +191,6 @@ select:not([multiple]):not([size]) {
 /* Wide tables: always show a horizontal scrollbar, so mouse users can drag or wheel-scroll sideways (not only trackpad). */
 .table-scroll-x {
   overflow-x: scroll;
-  scrollbar-width: auto;
-  scrollbar-color: #9ca3af #f3f4f6;
 }
 .table-scroll-x::-webkit-scrollbar { height: 12px; }
 .table-scroll-x::-webkit-scrollbar-track { background: #f3f4f6; }

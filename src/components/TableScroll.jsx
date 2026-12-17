@@ -27,7 +27,7 @@ export default function TableScroll({ className = '', children }) {
 
   return (
     <div className={className}>
-      <div ref={topRef} onScroll={fromTop} className="table-scroll-x" aria-hidden="true">
+      <div ref={topRef} onScroll={fromTop} className="table-scroll-x" style={{ height: 16 }} aria-hidden="true">
         <div style={{ width, height: 1 }} />
       </div>
       <div ref={bodyRef} onScroll={fromBody} className="table-scroll-body">
