@@ -231,7 +231,8 @@ export async function renderCataloguePdf(cat) {
   const globalSt = normalizeStyle(stored)
   const overrides = stored.pageStyles
   const showPrices = Boolean(cat.showPrices)
-  const order = cat.items
+  // Hidden products stay in the catalogue but are left out of the PDF.
+  const order = cat.items.filter((i) => !i.hidden)
   const blocks = buildBlocks(order, globalSt.sectionHeadings)
 
   // Pictures are loaded once, at the size they are printed, and shared between measuring and drawing.

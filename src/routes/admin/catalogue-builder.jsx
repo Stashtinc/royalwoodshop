@@ -8,7 +8,7 @@ import { AVAILABILITY, AVAILABILITY_LABEL, SPECIES } from '../../lib/catalogue-c
 import MultiSelect from '../../components/admin/MultiSelect'
 import {
   getPrintCatalogue, updatePrintCatalogue, addProductsToCatalogue,
-  removeItemFromCatalogue, searchProductsForCatalogue, reorderCatalogueItems, listCategoryOptions,
+  removeItemFromCatalogue, setItemHidden, searchProductsForCatalogue, reorderCatalogueItems, listCategoryOptions,
   updateCover, setCoverBackground, removeProductsFromCatalogue, updateCatalogueStyle,
 } from '../../lib/print-catalogues.server'
 import SectionTabs from '../../components/admin/SectionTabs'
@@ -113,6 +113,10 @@ export async function action({ request, params }) {
 
   if (intent === 'reorder') {
     await reorderCatalogueItems(id, String(f.get('ids') ?? '').split(','))
+  }
+
+  if (intent === 'hide' || intent === 'show') {
+    await setItemHidden(id, Number(f.get('itemId')), intent === 'hide')
   }
 
   if (intent === 'remove') {
@@ -245,7 +249,8 @@ export default function CatalogueBuilder() {
   )
 
   // Products in the catalogue, drag to reorder. The hook needs an id on each row.
-  const rows = useMemo(() => catalogue.items.map((i) => ({ ...i, id: i.itemId })), [catalogue.items])
+  const rows = useMemo(() => catalogue.items.filter((i) => !i.hidden).map((i) => ({ ...i, id: i.itemId })), [catalogue.items])
+  const hiddenItems = useMemo(() => catalogue.items.filter((i) => i.hidden), [catalogue.items])
   const { order, itemProps } = useDragReorder(rows)
 
   // Ticks in the product table. Starts from the products already in the catalogue;
@@ -524,6 +529,23 @@ export default function CatalogueBuilder() {
                 <a href={`/admin/catalogue/${catalogue.id}/pdf?download=1`} className="text-royal-blue hover:underline">Download PDF</a>
               </span>
             </div>
+            {hiddenItems.length > 0 && (
+              <div className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-3">
+                <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Hidden from the PDF ({hiddenItems.length})</p>
+                <ul className="mt-2 flex flex-col gap-2">
+                  {hiddenItems.map((item) => (
+                    <li key={item.itemId} className="flex items-center justify-between gap-3 text-sm text-gray-700">
+                      <span>{item.name} <span className="font-mono text-xs text-gray-500">{item.productCode}</span></span>
+                      <Form method="post">
+                        <input type="hidden" name="intent" value="show" />
+                        <input type="hidden" name="itemId" value={item.itemId} />
+                        <button type="submit" className="text-sm font-medium text-royal-blue hover:underline">Show</button>
+                      </Form>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div className="mt-4">
               <CataloguePreview
                 title={coverTitle}
@@ -584,9 +606,9 @@ export default function CatalogueBuilder() {
                 itemProps={itemProps}
                 removeForm={(item) => (
                   <Form method="post">
-                    <input type="hidden" name="intent" value="remove" />
+                    <input type="hidden" name="intent" value="hide" />
                     <input type="hidden" name="itemId" value={item.itemId} />
-                    <button type="submit" aria-label="Remove" title="Remove" className="px-1 text-lg leading-none text-red-600 hover:text-red-800">×</button>
+                    <button type="submit" aria-label="Hide from PDF" title="Hide from the PDF" className="px-1 text-xs font-medium text-gray-600 hover:text-gray-900 underline">Hide</button>
                   </Form>
                 )}
               />
