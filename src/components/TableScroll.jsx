@@ -26,8 +26,9 @@ export default function TableScroll({ className = '', children }) {
   const fromBody = () => { if (bodyRef.current && topRef.current) topRef.current.scrollLeft = bodyRef.current.scrollLeft }
 
   return (
-    <div className={className}>
-      <div ref={topRef} onScroll={fromTop} className="table-scroll-x" style={{ height: 16 }} aria-hidden="true">
+    <div className={`group ${className}`}>
+      {/* The top bar shows only while the table is hovered (or focused), and keeps its place so the layout does not jump */}
+      <div ref={topRef} onScroll={fromTop} className="table-scroll-x opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100" style={{ height: 16 }} aria-hidden="true">
         <div style={{ width, height: 1 }} />
       </div>
       <div ref={bodyRef} onScroll={fromBody} className="table-scroll-body">
