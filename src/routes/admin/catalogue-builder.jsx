@@ -152,7 +152,7 @@ export default function CatalogueBuilder() {
   const skipFirstSearch = useRef(true)
   const sameSearch = (x, y) => JSON.stringify(x) === JSON.stringify(y)
   // The search and filters, as query parameters (paging is added where needed).
-  const filterParams = (s) => ({ q: s.q, category: s.category.join(','), subcategory: s.subcategory.join(','), species: s.species.join(','), availability: s.availability.join(','), sorts: s.sorts.map((x) => `${x.key}:${x.dir}`).join(',') })
+  const filterParams = (s) => ({ q: s.q, category: s.category.join(','), subcategory: s.subcategory.join(','), species: s.species.join(','), availability: s.availability.join(','), sorts: s.sorts.map((x) => `${x.key}:${x.dir}`).join(','), catalogue: String(catalogue.id) })
 
   const loadBatch = async (s, offset, replace) => {
     setLoading(true)
