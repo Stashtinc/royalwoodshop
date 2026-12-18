@@ -4,7 +4,7 @@ import navCatsJson from '../data/navCategories.json'
 import { navLinks as allNavLinks } from '../data/navMenus'
 import logo from '../assets/images/logo.svg'
 import heroLeft from '../assets/images/hero-left.png'
-import heroKitchen from '../assets/images/hero-kitchen.png'
+import heroMuskoka from '../assets/images/hero-muskoka.png'
 import heroRight from '../assets/images/hero-right.jpg'
 import heroShiplap from '../assets/images/hero-shiplap.jpg'
 import NavDropdownPanel from './NavDropdownPanel'
@@ -149,32 +149,28 @@ const heroSlides = [
     ],
   },
   {
-    image: heroKitchen,
-    alt: 'Open-plan kitchen with wood tongue-and-groove ceiling and primed shaker interior doors from The Royal Wood Shop',
+    image: heroMuskoka,
+    alt: 'Vaulted lakefront family room with a wood plank ceiling and white shaker interior doors from The Royal Wood Shop',
     hotspots: [
       {
-        left: '20%',
-        top: '10%',
-        name: '1X6 V-Groove Pre-Finished Irish Cream',
-        partNo: 'T&G-500-IRISHCREAM',
-        // The catalogue no longer lists this product (the only Irish Cream
-        // panelling is the 1x7 shiplap, T&G-727). Its category rather than a
-        // 404 until the hotspot is pointed at a current product.
-        to: '/products/wall-ceiling-panelling',
+        left: '44%',
+        top: '14%',
+        name: '1x7 Shiplap Pre-Finished Irish Cream',
+        partNo: 'T&G-727-IRISHCREAM',
+        to: '/products/wall-ceiling-panelling/t-g-727-irishcream',
         popoverSide: 'bottom',
       },
       {
-        left: '91%',
-        top: '38%',
-        name: '2 Panel Shaker Interior Door',
-        partNo: '8402',
-        // Now listed per size; the standard 80" × 1-3/8" door.
-        to: '/products/interior-doors/8402-1-3-8x80',
+        left: '84%',
+        top: '54%',
+        name: '1-3/4 X 84" 1 Panel Shaker',
+        partNo: '8401',
+        to: '/products/interior-doors/8401-1-3-4x84',
       },
       {
-        left: '42%',
+        left: '58%',
         top: '73%',
-        name: 'Classic Ogee Baseboard 7-1/4"',
+        name: '7-1/4" Ogee Baseboard',
         partNo: 'BAS-7K2',
         to: '/products/trim-mouldings/baseboard-ogee-7-inch-bas7k2',
         popoverSide: 'top',
