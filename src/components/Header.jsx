@@ -299,16 +299,9 @@ export default function Header({ navCategories = navCatsJson }) {
                   type="button"
                   aria-expanded={openMobileMenu === link.menu}
                   aria-label={`Toggle ${link.label} submenu`}
-                  onClick={() => {
-                    if (link.menu === 'products') {
-                      setMenuOpen(false)
-                      setOpenMobileMenu(null)
-                      if (onHome) scrollToProducts()
-                      else navigate('/', { state: { scrollTo: 'products' } })
-                      return
-                    }
+                  onClick={() =>
                     setOpenMobileMenu((current) => (current === link.menu ? null : link.menu))
-                  }}
+                  }
                   className="flex w-full items-center justify-between py-2 text-left"
                 >
                   <span className="font-body text-sm font-bold tracking-widest text-gray-500 uppercase">
