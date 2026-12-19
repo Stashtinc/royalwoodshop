@@ -1,11 +1,10 @@
 // Stasht Front Desk (the Contact Us widget, loaded in root.jsx) and its "Ask us…"
 // button on product pages (Chris, 16 Dec 2026: moved off the catalogue cards).
 //
-// The button is a STAGING-ONLY demo for now: it renders only when the site was
-// built with VITE_STASHT_ASK_US=on (set on the Railway staging environment, never
-// on production), and only for products Stasht's catalogue knows. Stasht answers
-// the lookup only for origins it has listed for this widget, so even a build with
-// the flag on shows nothing anywhere else.
+// The button renders only when the site was built with VITE_STASHT_ASK_US=on (set on
+// both Railway environments), and only for products Stasht's catalogue knows. Stasht
+// answers the lookup only while the widget is Live with its Ask us website switch on,
+// and only for the widget's allowed domains, so either switch in Stasht hides it.
 import { useEffect, useState } from 'react'
 import { productPath } from '../data/catalogue'
 
